@@ -22,6 +22,10 @@ import {
   jSize,
   signedMoney,
   signedPnl,
+  journalMoney,
+  journalFeeText,
+  journalWinText,
+  journalGroups,
   allSetups,
   bestCallLine,
   biasDir,
@@ -30,6 +34,8 @@ import {
   glanceSetup,
   isEndOfDay,
   jDollars,
+  jGross,
+  jFees,
   jPoints,
   jR,
   journalDays,
@@ -196,8 +202,7 @@ function EvalPanel({ journal }: { journal: JournalEntry[] }) {
     <div className="panel flex flex-wrap gap-x-7 gap-y-4 p-4">
       <div className="w-full">
         <span className="tile-label">Tradeify Miami $25K evaluation{empty ? " · no journal trades yet" : ""}</span>
-        <div className="text-sm text-muted">Dec 31 platform tests: later test trades gave back the initial gains, leaving the account at about $25,000. Those initial test gains are excluded from this panel.</div>
-        <div className="text-sm text-muted">The Dec 31 afternoon practice session is recorded at net account P&L (+$73.90). Price-based journal entries do not deduct fees.</div>
+        {closed.length ? <div className="text-sm text-muted">{journalFeeText(closed)}</div> : null}
       </div>
       <div className="flex min-w-[200px] flex-1 flex-col gap-1.5">
         <span className="tile-label">Profit target</span>
@@ -278,6 +283,7 @@ function TradeCard({ j }: { j: JournalEntry }) {
           {j.planRating}/5
         </div>
       ) : null}
+      {j.fees !== undefined && j.pnlOverride === undefined && jGross(j) !== null ? <div className="text-sm text-muted">{"Gross " + journalMoney(jGross(j)!) + " · fees and adjustments −$" + j.fees.toFixed(2) + " · net shown above"}</div> : null}
       {j.notes ? <div className="text-sm">{j.notes}</div> : null}
     </div>
   );
@@ -364,20 +370,14 @@ export function Desk({
   const equity = jClosed.reduce<{ label: string; value: number }[]>(
     (points, j, i) => {
       const prev = points[points.length - 1]?.value ?? 0;
-      points.push({ label: fmtDay(j.date) + " #" + (i + 1), value: Math.round(prev + (jDollars(j) ?? 0)) });
+      points.push({ label: fmtDay(j.date) + " #" + (i + 1), value: Math.round((prev + (jDollars(j) ?? 0)) * 100) / 100 });
       return points;
     },
     [{ label: "Start", value: 0 }],
   );
   const eqMax = Math.max(...equity.map((p) => p.value), 100);
   const eqMin = Math.min(...equity.map((p) => p.value), 0);
-  const setupTypes = ["A+", "B", "C", "other"] as const;
-  const bySetup = setupTypes
-    .map((t) => {
-      const xs = jClosed.filter((j) => j.setupType === t);
-      return { t, n: xs.length, pnl: xs.reduce((s, j) => s + (jDollars(j) ?? 0), 0) };
-    })
-    .filter((x) => x.n > 0);
+  const bySetup = journalGroups(jClosed);
   const planCurve = log
     .filter((r) => r.outcome !== "no fill")
     .reduce<{ label: string; value: number }[]>(
@@ -601,9 +601,13 @@ export function Desk({
               <EmptyNote text="Log your first trade: date, setup, side, size, entry and exit times and prices, and how well you followed the plan." />
             ) : (
               <>
+                <p className="text-sm text-muted">{journalFeeText(journal)}</p>
+                <details open>
+                <summary className="mb-4 cursor-pointer font-bold">Trade list ({journal.length})</summary>
+                <div className="max-h-[640px] overflow-auto">
                 <DataTable
-                  columns={["Date", "Setup", "Side", "Size", "Entry", "Exit", "Points", "$", "R", "Plan"]}
-                  align={["start", "start", "start", "end", "end", "end", "end", "end", "end", "end"]}
+                  columns={["Date", "Setup", "Side", "Size", "Entry", "Exit", "Points", "Fees", journal.some((j) => j.fees !== undefined) ? "Net $" : "$", "R", "Plan"]}
+                  align={["start", "start", "start", "end", "end", "end", "end", "end", "end", "end", "end"]}
                   rows={journal.map((j) => {
                     const p = jPoints(j);
                     const d = jDollars(j);
@@ -618,17 +622,23 @@ export function Desk({
                       jEntryText(j),
                       jExitText(j),
                       p === null ? "–" : String(Math.round(p * 100) / 100),
-                      d === null ? "–" : <span className={d >= 0 ? "text-up" : "text-down"}>{signedPnl(j)}</span>,
+                      j.fees === undefined || j.pnlOverride !== undefined ? "–" : "−$" + j.fees.toFixed(2),
+                      d === null ? "–" : <span className={d > 0 ? "text-up" : d < 0 ? "text-down" : "text-muted"}>{signedPnl(j)}</span>,
                       r === null ? "–" : r.toFixed(2) + "R",
                       j.planRating === null ? "–" : j.planRating + "/5",
                     ];
                   })}
                 />
+                </div>
+                </details>
+                <details open={journal.length <= 4}>
+                  <summary className="mb-4 cursor-pointer font-bold">Trade details and notes ({journal.length})</summary>
                 <div className="grid gap-4 md:grid-cols-2">
                   {journal.map((j) => (
                     <TradeCard key={j.id} j={j} />
                   ))}
                 </div>
+                </details>
               </>
             )}
           </Section>
@@ -638,16 +648,16 @@ export function Desk({
               <EmptyNote text="Your stats, equity curve and daily P&L calendar will appear here once your first trade is logged." />
             ) : (
               <>
+                <p className="text-sm text-muted">{journalFeeText(journal)}</p>
                 <div className="grid gap-4 lg:grid-cols-3">
                   <div className="flex flex-col items-center gap-2.5">
-                    <div className="tile-label">Win rate</div>
+                    <div className="tile-label">{jClosed.some((j) => jFees(j) !== 0) ? "Win rate after fees" : "Win rate"}</div>
                     <Donut wins={jWins.length} losses={jLosses.length} />
-                    <div className="text-sm text-muted">
-                      {jWins.length} wins · {jLosses.length} losses
-                    </div>
+                    <div className="text-sm text-muted">{journalWinText(jClosed).main}</div>
+                    {journalWinText(jClosed).gross ? <div className="text-sm text-muted">{journalWinText(jClosed).gross}</div> : null}
                   </div>
                   <div className="flex flex-col gap-3">
-                    <div className="tile-label">Average win vs loss</div>
+                    <div className="tile-label">{jClosed.some((j) => jFees(j) !== 0) ? "Average win vs loss after fees" : "Average win vs loss"}</div>
                     {[
                       ["Average win", avgWin, "var(--green)"] as const,
                       ["Average loss", avgLoss, "var(--red)"] as const,
@@ -657,7 +667,7 @@ export function Desk({
                         <div key={label} className="flex flex-col gap-1">
                           <div className="flex justify-between text-sm text-muted">
                             <span>{label}</span>
-                            <span className="mono text-text">{v === null ? "–" : money0(v)}</span>
+                            <span className="mono text-text">{v === null ? "–" : journalMoney(v)}</span>
                           </div>
                           <Meter pct={v === null ? 0 : (Math.abs(v) / max) * 100} color={color} />
                         </div>
@@ -667,10 +677,14 @@ export function Desk({
                   <div className="flex flex-col gap-2">
                     <div className="tile-label">Totals</div>
                     {[
-                      [usd(jTotal), "Total P&L"],
-                      [avgR === null ? "–" : avgR.toFixed(2) + "R", "Average R"],
-                      [bestDay ? usd(bestDay.pnl) : "–", bestDay ? "Best day, " + fmtDay(bestDay.date) : "Best day"],
-                      [worstDay ? usd(worstDay.pnl) : "–", worstDay ? "Worst day, " + fmtDay(worstDay.date) : "Worst day"],
+                      [journalMoney(jTotal), jClosed.some((j) => jFees(j) !== 0) ? "Net P&L after fees" : "Total P&L"],
+                      ...(jClosed.some((j) => jFees(j) !== 0) ? [
+                        [journalMoney(jClosed.reduce((s, j) => s + (jGross(j) ?? 0), 0)), "Gross P&L before fees"],
+                        [journalMoney(-jClosed.reduce((s, j) => s + jFees(j), 0)), "Fees and adjustments"],
+                      ] : []),
+                      [avgR === null ? "–" : avgR.toFixed(2) + "R", "Average R before fees (" + rs.length + " trades with a stop)"],
+                      [bestDay ? journalMoney(bestDay.pnl) : "–", bestDay ? (jClosed.some((j) => jFees(j) !== 0) ? "Best day (net), " : "Best day, ") + fmtDay(bestDay.date) : "Best day"],
+                      [worstDay ? journalMoney(worstDay.pnl) : "–", worstDay ? (jClosed.some((j) => jFees(j) !== 0) ? "Worst day (net), " : "Worst day, ") + fmtDay(worstDay.date) : "Worst day"],
                       [rated.length ? Math.round((followed / rated.length) * 100) + "%" : "–", "Rated 4–5 for following the plan"],
                     ].map(([title, detail]) => (
                       <div key={detail}>
@@ -681,17 +695,17 @@ export function Desk({
                   </div>
                 </div>
                 <div>
-                  <h3 className="mb-2 font-bold">Equity curve</h3>
+                  <h3 className="mb-2 font-bold">{jClosed.some((j) => jFees(j) !== 0) ? "Equity curve (net of fees)" : "Equity curve"}</h3>
                   <LineChart points={equity} ceiling={eqMax} floor={eqMin} />
                 </div>
                 {bySetup.length ? (
                   <div>
-                    <h3 className="mb-2 font-bold">P&L by setup type</h3>
-                    <PnlBars bars={bySetup.map((x) => ({ label: x.t + " (" + x.n + ")", value: x.pnl, display: usd(x.pnl) }))} />
+                    <h3 className="mb-2 font-bold">{jClosed.some((j) => jFees(j) !== 0) ? "Net P&L by setup" : "P&L by setup"}</h3>
+                    <PnlBars bars={bySetup.map((x) => ({ label: x.t + " (" + x.n + ")", value: x.pnl, display: journalMoney(x.pnl) }))} />
                   </div>
                 ) : null}
                 <div>
-                  <h3 className="mb-2 font-bold">Daily P&L</h3>
+                  <h3 className="mb-2 font-bold">{jClosed.some((j) => jFees(j) !== 0) ? "Daily P&L (net of fees)" : "Daily P&L"}</h3>
                   <PnlCalendar days={jDays} />
                 </div>
               </>

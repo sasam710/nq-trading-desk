@@ -10,7 +10,7 @@ Dollar values, points, R multiples, and QQQ equivalents are computed in the app.
 - Current account: Tradeify Miami $25K evaluation (bought Dec 31, 2026, cost $297). Starting balance $25,000; profit target $1,500 (pass at $26,500); max drawdown $1,000 static (fail at $24,000; floor never moves up). No daily loss limit, no consistency rule, no minimum trading days. Max 20 micros; no minis.
 - Platform: Tradovate, traded from TradingView (free Tradovate add-on). Fees about $1.82 per MNQ round trip ($3.64 on 2 MNQ).
 - Planned setups use 2 MNQ unless that would exceed the current risk cap: about $150 per trade until the eval is $500 up, then about $200, never over $250. If 2 MNQ would exceed the cap, use 1 MNQ.
-- Later test trades (details not logged) gave back the gains; account back to ~$25,000. Journal entries `2026-12-31-1` and `2026-12-31-2` are therefore excluded from eval P&L in `src/lib/derive.ts`, but remain in the journal.
+- Dec 31, 2026 contains 45 individual MNQH7 round trips from the complete Tradovate export (3 overnight platform tests and 42 practice scalps). All count toward eval P&L. Gross P&L is +$205.50; the $131.60 difference from the account's +$73.90 (equity $25,073.90) is allocated at $1.88 per contract across 70 contracts.
 - The eval panel is derived from closed journal trades dated on or after 2026-12-31. Rule values live in `src/lib/format.ts`; displayed rules live in `src/lib/constants.ts`.
 - MNQ = $2 per point, NQ = $20 per point, times `contracts`
 - QQQ ≈ NQ ÷ 41.4
@@ -238,8 +238,9 @@ Real trades only. Routines that refresh `day.json` or `log.json` must leave this
 | `exit` | number \| `null` | `null` if still open (excluded from P&L) |
 | `notes` | string | Plan adherence, mistakes, context |
 | `planRating` | `1` \| `2` \| `3` \| `4` \| `5` \| `null` | How well the plan was followed |
+| `fees` | number | Optional dollar fees and adjustments, deducted from price-based P&L |
 
-Aggregate session only: add `pnlOverride` (a number, net dollar P&L), set `side` to `"mixed"`, and set `entry`, `stop` and `exit` to `null`. The override is used directly as the closed entry's P&L; set `contracts` to the total number of contracts traded. Ordinary entries omit `pnlOverride`.
+Aggregate session only: add `pnlOverride` (a number, net dollar P&L), set `side` to `"mixed"`, and set `entry`, `stop` and `exit` to `null`. The override is used directly as the closed entry's P&L; set `contracts` to the total number of contracts traded. Ordinary entries omit `pnlOverride`. Optional `fees` is the dollar amount deducted from an ordinary trade's price-based P&L. Omit it if unknown. `pnlOverride` is already net and ignores `fees`.
 
 Points, dollars, and R are computed from these fields unless `pnlOverride` is set. An empty array `[]` shows the empty journal and stats states.
 

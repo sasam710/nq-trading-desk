@@ -184,10 +184,11 @@ const journalAggregateSchema = journalEntryBaseSchema.extend({
   stop: z.null(),
   exit: z.null(),
   pnlOverride: z.number(),
+  fees: z.number().optional(),
 });
 
 export const journalEntrySchema = z.union([
-  journalEntryBaseSchema.extend({ pnlOverride: z.never().optional() }),
+  journalEntryBaseSchema.extend({ pnlOverride: z.never().optional(), fees: z.number().optional() }),
   journalAggregateSchema,
 ]);
 

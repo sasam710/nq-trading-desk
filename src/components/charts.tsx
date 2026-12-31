@@ -1,5 +1,5 @@
 import { money0, px, rText, setupContracts, setupSizeText, usd } from "@/lib/format";
-import { noTradeBounds } from "@/lib/derive";
+import { noTradeBounds, journalMoney } from "@/lib/derive";
 import type { Day, JournalEntry, Setup } from "@/lib/schema";
 import type { LadderMark, LeanKind, LineTone, SnapLine } from "@/lib/derive";
 import type { DayPnl } from "@/lib/derive";
@@ -203,7 +203,7 @@ export function TradeBar({ j }: { j: JournalEntry }) {
   const span = Math.max(hi - lo, 1);
   const x = (p: number) => 20 + ((p - lo) / span) * 360;
   const marks: { p: number; c: string; t: string }[] = [
-    { p: barStop, c: "var(--red)", t: "Stop" },
+    ...(barStop === barEntry ? [] : [{ p: barStop, c: "var(--red)", t: "Stop" }]),
     { p: barEntry, c: "var(--blue)", t: "Entry" },
     ...(j.target !== null ? [{ p: j.target, c: "var(--green)", t: "Target" }] : []),
     ...(j.exit !== null ? [{ p: j.exit, c: "var(--now)", t: "Exit" }] : []),
@@ -293,7 +293,7 @@ export function LineChart({
         <path d={d} fill="none" stroke="var(--blue)" strokeWidth={2.5} />
         {points.map((p, i) => (
           <g key={p.label + i}>
-            <circle cx={x(i)} cy={y(p.value)} r={3.5} fill={p.value >= 0 ? "var(--green)" : "var(--red)"} />
+            <circle cx={x(i)} cy={y(p.value)} r={points.length > 20 ? 2.5 : 3.5} fill={p.value >= 0 ? "var(--green)" : "var(--red)"}><title>{p.label + ": " + journalMoney(p.value)}</title></circle>
             {(i === 0 || i === points.length - 1) && (
               <text x={x(i)} y={H - 12} textAnchor={i === 0 ? "start" : "end"} fontSize={11} fill="var(--faint)">
                 {p.label}
@@ -359,12 +359,12 @@ export function PnlCalendar({ days }: { days: DayPnl[] }) {
         return (
           <div
             key={c.key}
-            title={c.key + (traded ? ": " + usd(c.pnl!) : "")}
+            title={c.key + (traded ? ": " + journalMoney(c.pnl!) + (days.find((d) => d.date === c.key)?.fees ? " net after $" + (days.find((d) => d.date === c.key)!.fees ?? 0).toFixed(2) + " fees and adjustments" : "") : "")}
             className="flex aspect-[1.6] flex-col items-center justify-center rounded-md text-xs"
             style={{ background: bg, opacity: op, color: traded ? "#071018" : "var(--faint)" }}
           >
             <span>{fmtDay(c.key)}</span>
-            {traded ? <span className="mono font-bold">{usd(c.pnl!)}</span> : null}
+            {traded ? <span className="mono font-bold">{journalMoney(c.pnl!)}</span> : null}
           </div>
         );
       })}

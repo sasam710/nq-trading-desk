@@ -90,10 +90,15 @@ export const perPoint = (j: JournalEntry) => (j.instrument === "NQ" ? 20 : 2) * 
 
 export const jPoints = (j: JournalEntry) =>
   j.pnlOverride !== undefined || j.exit === null || j.entry === null ? null : j.side === "long" ? j.exit - j.entry : j.entry - j.exit;
-export const jDollars = (j: JournalEntry) => {
+export const jGross = (j: JournalEntry) => {
   if (j.pnlOverride !== undefined) return j.pnlOverride;
   const p = jPoints(j);
   return p === null ? null : p * perPoint(j);
+};
+export const jDollars = (j: JournalEntry) => {
+  if (j.pnlOverride !== undefined) return j.pnlOverride;
+  const g = jGross(j);
+  return g === null ? null : Math.round((g - (j.fees ?? 0)) * 100) / 100;
 };
 export const jR = (j: JournalEntry) => {
   const p = jPoints(j);
@@ -107,12 +112,49 @@ export const jPrice = (n: number, time: string) => px(n) + (time ? " · " + time
 export const jEntryText = (j: JournalEntry) => j.entry === null ? "–" + (j.entryTime ? " · " + j.entryTime : "") : jPrice(j.entry, j.entryTime);
 export const jExitText = (j: JournalEntry) => j.exit !== null ? jPrice(j.exit, j.exitTime) : j.pnlOverride !== undefined ? "–" + (j.exitTime ? " · " + j.exitTime : "") : "Open";
 export const signedMoney = (n: number) => (n < 0 ? "−$" : "$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(Math.round(n * 100) / 100) ? 0 : 2, maximumFractionDigits: 2 });
+export const journalMoney = (n: number) => (Math.abs(n) < 0.005 ? "$0" : (n < 0 ? "−$" : "+$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(Math.round(n * 100) / 100) ? 0 : 2, maximumFractionDigits: 2 }));
 export const signedPnl = (j: JournalEntry) => {
   const d = jDollars(j);
-  return d === null ? "–" : j.pnlOverride !== undefined ? (d < 0 ? "−$" : "+$") + Math.abs(d).toFixed(2) : usd(d);
+  return d === null ? "–" : journalMoney(d);
+};
+export const jFees = (j: JournalEntry) => j.pnlOverride === undefined ? j.fees ?? 0 : 0;
+export const journalFeeText = (js: JournalEntry[]) => {
+  const closed = js.filter((j) => jIsClosed(j));
+  const fees = closed.reduce((s, j) => s + jFees(j), 0);
+  const net = closed.reduce((s, j) => s + (jDollars(j) ?? 0), 0);
+  const missing = closed.filter((j) => j.pnlOverride === undefined && j.fees === undefined).length;
+  const dec31 = closed.some((j) => j.date === "2026-12-31" && j.fees !== undefined);
+  const fmt = (n: number) => (n < 0 ? "−$" : "+$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const abs = (n: number) => "$" + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return "All journal P&L is net where fees are recorded. Gross " + fmt(net + fees) + " · fees and adjustments " + (fees < 0 ? "+" : "−") + abs(fees) + " · net " + fmt(net) + "." +
+    (dec31 ? " Dec 31: the Tradovate fills give +$205.50 gross; the $131.60 difference from the account's +$73.90 is allocated evenly at $1.88 per contract (70 contracts)." : "") +
+    (missing ? " " + missing + (missing === 1 ? " trade has" : " trades have") + " no recorded fees." : "");
+};
+export const journalGroups = (js: JournalEntry[]) => {
+  const types = ["A+", "B", "C", "other"] as const;
+  const keys: { key: string; type: string }[] = [];
+  const keyOf = (j: JournalEntry) => j.setupType === "other" && j.setupName ? "other · " + j.setupName : j.setupType;
+  for (const t of types) for (const j of js) {
+    if (j.setupType === t && !keys.some((k) => k.key === keyOf(j))) keys.push({ key: keyOf(j), type: t });
+  }
+  return keys.map(({ key }) => {
+    const xs = js.filter((j) => keyOf(j) === key);
+    return { t: key, n: xs.length, pnl: xs.reduce((s, j) => s + (jDollars(j) ?? 0), 0) };
+  });
+};
+export const journalWinText = (js: JournalEntry[]) => {
+  let wins = 0, losses = 0, flat = 0, gw = 0, gl = 0, gf = 0;
+  for (const j of js) {
+    const d = jDollars(j) ?? 0;
+    if (d > 0) wins++; else if (d < 0) losses++; else flat++;
+    const g = jGross(j) ?? 0;
+    if (g > 1e-8) gw++; else if (g < -1e-8) gl++; else gf++;
+  }
+  const count = (w: number, l: number, f: number) => w + (w === 1 ? " win · " : " wins · ") + l + (l === 1 ? " loss" : " losses") + (f ? " · " + f + (f === 1 ? " scratch" : " scratches") : "");
+  return { main: count(wins, losses, flat), gross: js.some((j) => jFees(j) !== 0) ? "Before fees: " + count(gw, gl, gf) : "" };
 };
 
-export type DayPnl = { date: string; pnl: number; trades: number };
+export type DayPnl = { date: string; pnl: number; trades: number; fees?: number };
 
 export function journalDays(journal: JournalEntry[]): DayPnl[] {
   const map = new Map<string, DayPnl>();
@@ -120,7 +162,8 @@ export function journalDays(journal: JournalEntry[]): DayPnl[] {
     .filter((j) => jIsClosed(j))
     .forEach((j) => {
       const d = map.get(j.date) ?? { date: j.date, pnl: 0, trades: 0 };
-      d.pnl += jDollars(j) ?? 0;
+      d.pnl = Math.round((d.pnl + (jDollars(j) ?? 0)) * 100) / 100;
+      d.fees = Math.round(((d.fees ?? 0) + jFees(j)) * 100) / 100;
       d.trades += 1;
       map.set(j.date, d);
     });
@@ -131,10 +174,7 @@ export function evalStats(journal: JournalEntry[]) {
   const current = journal.filter((j) => j.date >= EVAL_SINCE);
   const days = journalDays(current);
   const closed = current.filter((j) => jIsClosed(j));
-  // The gains from these two Dec 31 platform tests were given back by later
-  // test trades whose details weren't logged. Both remain visible in the journal.
-  const offsetTests = ["2026-12-31-1", "2026-12-31-2"];
-  const total = closed.filter((j) => !offsetTests.includes(j.id)).reduce((s, j) => s + (jDollars(j) ?? 0), 0);
+  const total = Math.round(closed.reduce((s, j) => s + (jDollars(j) ?? 0), 0) * 100) / 100;
   // Static drawdown: the floor stays at $24,000.
   const bal = EVAL_START + total;
   const floor = EVAL_FLOOR;

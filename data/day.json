@@ -1,10 +1,10 @@
 {
   "date": "Thursday, Dec 31, 2026",
-  "updatedAt": "11:22 AM CT",
+  "updatedAt": "3:35 PM CT",
   "status": "post-open",
-  "statusLine": "11:00 midday check: trend day down holds. Session low 27,338.75 at 10:55; price has chopped 27,339–27,404 around the Dec 18 low since 10:25. The post-open IB-low short never got its bounce (dead).",
-  "price": 27350,
-  "priceAsOf": "11:20 AM CT",
+  "statusLine": "End-of-day wrap-up: trend day down, as the checklist called. Open 27,735.50, high 27,788 (8:30), low 27,266.25 (11:40), close 27,490.75 (−309 pts vs 27,799.75). A+ short stopped (−$148); C breakdown short hit T2 (+$296, approximate); the other setups never filled.",
+  "price": 27490.75,
+  "priceAsOf": "3:00 PM CT close",
   "prevClose": 27799.75,
   "biasWord": "bearish",
   "aPlusResult": "lost",
@@ -22,7 +22,7 @@
   },
   "aPlusWhy": "Price is opening below yesterday's range with lower highs on the 1-hour, 4-hour and daily charts. Yesterday's low at 27,630.50 should now act as resistance. Selling a weak bounce into it lets you join the trend with a tight stop, instead of chasing a breakdown at the lows.",
   "aPlusInvalid": "It's invalid if a 15-minute candle closes back above 27,660 (yesterday's low reclaimed). It's also off if price drops straight through 27,575 without bouncing first. Don't chase that; use the C breakdown setup instead.",
-  "aPlusOutcome": "Triggered, then stopped. The 8:45 5-minute candle bounced to 27,651.25 and closed at 27,605.50 (under 27,620). The 8:55 candle squeezed to 27,711.75 through the 27,657 stop: about −$148 on 2 MNQ (plus about $3.64 fees) if filled at 27,620. Price then fell through both targets by 9:25.",
+  "aPlusOutcome": "Lost. Triggered on the 8:45 5-minute close at 27,605.50 (high 27,651.25); the 8:55 candle squeezed to 27,711.75 through the 27,657 stop: −$148 on 2 MNQ (plus about $3.64 fees) if filled at 27,620. Price then fell through T1 and T2 by 9:25 and on to 27,266.25 at 11:40. Right idea and level, stop too tight for a 200-pt opening range.",
   "others": [
     {
       "name": "B long: reclaim of yesterday's low",
@@ -46,9 +46,9 @@
     }
   ],
   "noTradeZone": "Wait zone: 27,585–27,615, right on the overnight low, where breakdown and bounce traders collide. No entries before 8:45 AM CT (the first 15-minute candle), and no new entries after 12:30 PM CT on the thin year-end afternoon.",
-  "bestCall": "Took the A+? You're done for today. If not, the only trade left is a short on a failed bounce into 27,435–27,450 (entry 27,440, stop 27,477) before 12:30 PM CT. If price stays pinned near the lows, no trade is the best call; don't sell the lows.",
-  "bestCallShort": "Took the A+? Done. Otherwise only a failed bounce into 27,435–27,450 (sell 27,440) before 12:30, or no trade.",
-  "nextKeyTime": "12:30 PM CT no new entries",
+  "bestCall": "Review: the best trade of the day was the patient one. Wait for the trend checklist (red 203-pt first candle, IB low break at 9:30), then sell the first failed retest (C short at 27,570, +2R). In the first 30 minutes after a big opening candle, a 37-pt stop is noise.",
+  "bestCallShort": "Day review: the patient C breakdown short (+$296) beat the early A+ (−$148).",
+  "nextKeyTime": "Mon Jan 4 8:30 AM CT open (Jan 1 holiday)",
   "keyTimes": [
     {
       "time": "7:30 AM CT",
@@ -239,7 +239,7 @@
       }
     ],
     "lean": "Still a trend day down at 11:00 (one IB side broken, lower lows, far below VWAP), though price has paused in a 27,339–27,404 range since 10:25. Sell failed bounces only; don't fade toward VWAP. A filter, not a trade signal.",
-    "actual": ""
+    "actual": "Trend day down, as all five clues said. Only the IB low broke (9:30); the IB high (27,788) never traded again. Low 27,266.25 at 11:40, about 520 pts under the open, then a ~270-pt afternoon bounce to 27,534 that still closed under VWAP (~27,553). Close 27,490.75."
   },
   "postOpen": {
     "asOf": "11:20 AM CT",
@@ -276,15 +276,15 @@
     "bestCall": "Took the A+? You're done for today. If not, the only trade left is a short on a failed bounce into 27,435–27,450 (entry 27,440, stop 27,477) before 12:30 PM CT. If price stays pinned near the lows, no trade is the best call; don't sell the lows."
   },
   "watch": [
-    "Took the A+ short and got stopped? That's today's one full loss; you're done.",
-    "Is price bouncing into 27,435–27,450 and failing on a 5-minute close under 27,440? That's the midday short (stop 27,477, T1 27,403, T2 27,366).",
-    "A 15-minute close above 27,480 kills the midday short; back above 27,530.75 (IB low) puts the trend-down read in doubt.",
-    "New lows under 27,338.75? Don't chase them.",
-    "No new entries after 12:30 PM CT. Flat by 2:45 PM CT."
+    "Lesson 1: the A+ short was the right idea at the right level, but a 37-pt stop inside a 203-pt first 15-minute candle was noise. The 8:55 squeeze to 27,711.75 took it out (it would also have stopped a 75-pt, 1 MNQ stop at 27,695) before price fell 450 pts.",
+    "Lesson 2: the patient trade was waiting for the trend checklist to confirm. After the red 203-pt first candle, the 9:30 IB-low break plus a failed retest (C short, 27,570) paid 2R within one bar.",
+    "Lesson 3: on a clean trend day bounces are shallow. The 27,525 and 27,440 retest shorts never got their bounce. Don't chase the lows; accept no trade.",
+    "Afternoon: low 27,266.25 at 11:40, then a ~270-pt bounce into the close (high 27,534 at 2:55). Late shorts at the lows were the trap.",
+    "Next session Monday Jan 4 (Jan 1 holiday). Levels: 27,266.25 (Dec 31 low), 27,530.75 (Dec 31 IB low), VWAP close ~27,553, 27,788 (Dec 31 high). Data: ISM manufacturing Tue Jan 5, 9:00 AM CT; jobs report Fri Jan 8, 7:30 AM CT."
   ],
   "chart": {
     "src": "/charts/nq-2026-12-31.png",
-    "alt": "TradingView MNQ1! 5-minute chart for Dec 31, 2026 at the 11:00 midday check, with the 12/31 IB high 27,788 and IB low 27,530.75, the midday short entry 27,440, stop 27,477, T1 27,403 and T2 27,366, and the key levels.",
-    "caption": "MNQ1! chart, Dec 31, 2026 at about 11:20 AM CT (midday check), with the 12/31 lines. Chart times are CT."
+    "alt": "TradingView MNQ1! 5-minute chart for Dec 31, 2026 at the close, showing the trend day down from the 27,788 open-bar high to the 27,266.25 low at 11:40 and the afternoon bounce to 27,490.75, with the 12/31 lines.",
+    "caption": "MNQ1! chart, Dec 31, 2026 end of day (taken about 3:30 PM CT), with the 12/31 lines. Chart times are CT."
   }
 }

@@ -82,5 +82,65 @@
     "result": "Didn't trigger; price never reached the 28,196–28,212 rejection zone (session high 28,150.50).",
     "lean": "Trend day down",
     "actual": "Trend day down to 27,717.50 by 1:00 PM CT"
+  },
+  {
+    "date": "Dec 31",
+    "setup": "A+ short (failed retest of PD low)",
+    "side": "short",
+    "entry": 27620,
+    "stop": 27657,
+    "outcome": "loss",
+    "exit": 27657,
+    "result": "Triggered on the 8:45 AM CT 5-min close at 27,605.50; the 8:55 squeeze to 27,711.75 hit the stop (−$148 on 2 MNQ). Price then fell through both targets by 9:25.",
+    "lean": "Trend day down",
+    "actual": "Trend day down: low 27,266.25 at 11:40 AM CT, then a bounce to close 27,490.75 (−309 pts)"
+  },
+  {
+    "date": "Dec 31",
+    "setup": "B long (reclaim)",
+    "side": "long",
+    "entry": 27640,
+    "stop": 27603,
+    "outcome": "no fill",
+    "exit": null,
+    "result": "Only set up pre-open (15-min close above 27,632 at 7:45, before the 8:45 entry window); the retest low was 27,643.25, so a 27,640 limit never filled. 27,578 broke at 8:45 (low 27,559.25), voiding it.",
+    "lean": "Trend day down",
+    "actual": "Trend day down: low 27,266.25 at 11:40 AM CT, then a bounce to close 27,490.75 (−309 pts)"
+  },
+  {
+    "date": "Dec 31",
+    "setup": "C short (breakdown, failed retest)",
+    "side": "short",
+    "entry": 27570,
+    "stop": 27607,
+    "outcome": "win",
+    "exit": 27496,
+    "result": "15-min close below 27,575 at 9:30 (27,559.75); the 9:30 bar wicked to 27,571.50 (filled by only 1.5 pts) and the 9:35 bar hit T1 27,533 and T2 27,496 (+$296 on 2 MNQ, approximate).",
+    "lean": "Trend day down",
+    "actual": "Trend day down: low 27,266.25 at 11:40 AM CT, then a bounce to close 27,490.75 (−309 pts)"
+  },
+  {
+    "date": "Dec 31",
+    "setup": "IB-low short (post-open)",
+    "side": "short",
+    "entry": 27525,
+    "stop": 27562,
+    "outcome": "no fill",
+    "exit": null,
+    "result": "No bounce into 27,520–27,535 after the 9:30 IB-low break; the highest later high before the 12:30 cutoff was 27,516 at 9:35.",
+    "lean": "Trend day down",
+    "actual": "Trend day down: low 27,266.25 at 11:40 AM CT, then a bounce to close 27,490.75 (−309 pts)"
+  },
+  {
+    "date": "Dec 31",
+    "setup": "Midday short (failed retest of 27,448.75)",
+    "side": "short",
+    "entry": 27440,
+    "stop": 27477,
+    "outcome": "no fill",
+    "exit": null,
+    "result": "No bounce into 27,435–27,450 before 12:30 PM CT (highest 27,407.50 on the 12:30 bar); price first reached 27,435 at 1:50, after the cutoff.",
+    "lean": "Trend day down",
+    "actual": "Trend day down: low 27,266.25 at 11:40 AM CT, then a bounce to close 27,490.75 (−309 pts)"
   }
 ]

@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #070b12;
+  --bg-elev: #0d141e;
+  --bg-panel: #101925;
+  --bg-soft: #162131;
+  --line: #243246;
+  --line-strong: #3a4d66;
+  --text: #e8eef7;
+  --muted: #93a4b8;
+  --faint: #6b7d92;
+  --green: #3dd68c;
+  --green-dim: rgba(61, 214, 140, 0.16);
+  --red: #f07178;
+  --red-dim: rgba(240, 113, 120, 0.16);
+  --blue: #5aa7ff;
+  --blue-dim: rgba(90, 167, 255, 0.16);
+  --amber: #e6b450;
+  --amber-dim: rgba(230, 180, 80, 0.16);
+  --now: #f4f7fb;
+  --ntz: #8b9bb0;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-panel: var(--bg-panel);
+  --color-soft: var(--bg-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-up: var(--green);
+  --color-down: var(--red);
+  --color-entry: var(--blue);
+  --color-warn: var(--amber);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(90, 167, 255, 0.08), transparent 50%),
+    radial-gradient(900px 400px at 100% 0%, rgba(61, 214, 140, 0.05), transparent 45%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+}
+
+.desk-shell {
+  width: min(1680px, calc(100% - 24px));
+  margin: 0 auto;
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 40%), var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.tile-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.mono {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+details.section > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.section > summary::-webkit-details-marker {
+  display: none;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+table.data th,
+table.data td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+table.data th {
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+  background: var(--bg-soft);
+  white-space: nowrap;
+}
+
+table.data td.num,
+table.data th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  white-space: nowrap;
+}
+
+section[id],
+details.section[id] {
+  scroll-margin-top: 88px;
+}
+
+table.data tr:last-child td {
+  border-bottom: 0;
+}
+
+table.data td:first-child,
+table.data th:first-child {
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 720px) {
+  .desk-shell {
+    width: min(100% - 16px, 1680px);
+  }
+}

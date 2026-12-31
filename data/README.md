@@ -1,0 +1,240 @@
+# Data files
+
+The desk is generated from JSON at build time. An automated assistant can update one file per commit; Vercel then rebuilds the site.
+
+Do not put secrets in these files. Never invent placeholder numbers: leave optional strings empty, set `postOpen` to `null` before the open, set `chart.src` to `""` when there is no screenshot, and leave arrays empty to hide a block.
+
+Dollar values, points, R multiples, and QQQ equivalents are computed in the app. Enter NQ prices only.
+
+- 2 MNQ = $4 per point
+- MNQ = $2 per point, NQ = $20 per point, times `contracts`
+- QQQ ≈ NQ ÷ 41.4
+
+A file that fails JSON parsing or schema validation shows a clear error on the site instead of crashing.
+
+## `data/day.json`
+
+Self-contained plan for the current session. Archive copies use the same schema.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `date` | string | Display date, e.g. `"Wednesday, Dec 30, 2026"` |
+| `updatedAt` | string | Last update time, CT, e.g. `"9:50 AM CT"` |
+| `status` | `"pre-open"` \| `"post-open"` | Session status |
+| `statusLine` | string | One line describing the status |
+| `price` | number | NQ price at the update |
+| `priceAsOf` | string | Time of that price, CT |
+| `bias` | string | One-sentence bias |
+| `context` | string | Overnight/news line; `""` hides it |
+| `aPlus` | Setup | The day's A+ setup |
+| `aPlusWhy` | string | Why this setup |
+| `aPlusInvalid` | string | What invalidates it |
+| `aPlusOutcome` | string | What happened; `""` before the open |
+| `others` | Setup[] | B/C setups |
+| `noTradeZone` | string | No-trade zone and time filters. A range like `28,130–28,195` shades the snapshot ladder |
+| `bestCall` | string | Current recommendation; `""` hides it |
+| `keyTimes` | `{ time, event }[]` | Session clock |
+| `levels` | Level[] | Support/resistance ladder and table |
+| `trends` | `{ frame, bias, note }[]` | Higher-timeframe context |
+| `checklist` | `{ clues, lean, actual }` | Trend-or-chop checklist |
+| `postOpen` | PostOpen \| `null` | `null` before 9:30 / before the update |
+| `watch` | string[] | Numbered "what to look for" list |
+| `chart.src` | string | Public path, e.g. `"/charts/nq-2026-12-30.png"`; `""` hides the chart |
+| `chart.alt` | string | Image alt text |
+| `chart.caption` | string | Caption under the full chart |
+| `prevClose` | number, optional | Prior regular-session close. Fallback: a level whose label contains `"close"` |
+| `biasWord` | `"bullish"` \| `"bearish"` \| `"neutral"`, optional | Bias-tile arrow. Fallback: last trend row after the open, else the bias sentence |
+| `aPlusResult` | `"pending"` \| `"triggered"` \| `"dead"` \| `"won"` \| `"lost"`, optional | A+ badge. Fallback: today's A+ row in `log.json`, else `postOpen.aPlusStatus` |
+| `bestCallShort` | string, optional | Bold line on the Best call strip. Fallback: first sentence of `postOpen.bestCall`, else `bestCall` |
+| `nextKeyTime` | string, optional | Next key time on the Best call strip. Fallback: the `keyTimes` entry mentioning FOMC or `"flat"`, else the last entry |
+
+### Setup
+
+```json
+{
+  "name": "A+ long: pullback to support",
+  "side": "long",
+  "trigger": "After 8:50 AM CT, buy a dip into the 1-hour EMAs and 4-hour low that holds.",
+  "entry": 28105,
+  "stop": 28050,
+  "t1": 28160,
+  "t2": 28210,
+  "note": "The full 2R target would be 28,215, just above Tuesday's high."
+}
+```
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `name` | string | Setup name |
+| `side` | `"long"` \| `"short"` | Direction |
+| `trigger` | string | Entry condition |
+| `entry` | number | NQ entry |
+| `stop` | number | NQ stop |
+| `t1` | number | First target |
+| `t2` | number | Second target |
+| `note` | string | Extra note; may be `""` |
+
+### Level
+
+```json
+{
+  "price": 28087,
+  "high": 28128,
+  "label": "1-hour EMAs and 4-hour low",
+  "kind": "resistance",
+  "why": "Morning support for the A+ long.",
+  "watch": "Now overhead. Watch for rejection if price rallies back."
+}
+```
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `price` | number | NQ price, or the low of a zone |
+| `high` | number, optional | Zone high. Omit for a single price |
+| `label` | string | Level name |
+| `kind` | `"resistance"` \| `"support"` \| `"pivot"` | Relative to the current price |
+| `why` | string | Why it matters |
+| `watch` | string | What to watch |
+
+A+ and post-open setup prices are added to the full ladder automatically.
+
+### Clue
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `clue` | string | Checklist item |
+| `reading` | string | What the tape showed, including the edgeful stat |
+| `status` | `"met"` \| `"not met"` \| `"pending"` | Whether the clue is in |
+| `lean` | string | What the clue leans toward |
+
+`checklist.lean` is the day's lean, e.g. `"Trend day down"`. `checklist.actual` is what the day did; `""` if unknown.
+
+### PostOpen
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `asOf` | string | Update time, CT |
+| `aPlusStatus` | `"triggered"` \| `"valid"` \| `"dead"` | Morning A+ status |
+| `aPlusNote` | string | What happened to the A+ |
+| `openingRange.low` / `.high` | number | 8:30–8:45 AM CT range |
+| `ibHigh` / `ibLow` | number \| `null` | Initial balance; `null` if not recorded |
+| `ibNote` | string | IB note |
+| `sessionHigh` / `sessionLow` | number | Session extremes so far |
+| `vwap` | number \| `null` | Session VWAP |
+| `moved` | string[] | What changed after the open |
+| `betterSetup` | Setup \| `null` | Later setup, if any |
+| `betterSetupNote` | string | Note on that setup |
+| `bestCall` | string | Post-open recommendation |
+
+### Example (truncated)
+
+```json
+{
+  "date": "Wednesday, Dec 30, 2026",
+  "updatedAt": "9:50 AM CT",
+  "status": "post-open",
+  "statusLine": "Post-open update: the morning A+ long is dead and the lean has turned bearish.",
+  "price": 27953,
+  "priceAsOf": "9:50 AM CT",
+  "bias": "Bearish intraday: price is well below VWAP.",
+  "context": "",
+  "aPlus": { "name": "A+ long: pullback to support", "side": "long", "trigger": "...", "entry": 28105, "stop": 28050, "t1": 28160, "t2": 28210, "note": "" },
+  "aPlusWhy": "...",
+  "aPlusInvalid": "...",
+  "aPlusOutcome": "",
+  "others": [],
+  "noTradeZone": "Morning no-trade zone: 28,130–28,195.",
+  "bestCall": "No trade.",
+  "keyTimes": [{ "time": "1:00 PM CT", "event": "FOMC minutes; be flat before this" }],
+  "levels": [{ "price": 28021, "label": "Tuesday close", "kind": "resistance", "why": "...", "watch": "..." }],
+  "trends": [{ "frame": "Daily", "bias": "Mixed", "note": "..." }],
+  "checklist": { "clues": [], "lean": "", "actual": "" },
+  "postOpen": null,
+  "watch": [],
+  "chart": { "src": "/charts/nq-2026-12-30.png", "alt": "...", "caption": "..." }
+}
+```
+
+## `data/log.json`
+
+Array of plan setups. These are hypothetical plan results, not real trades. Dollar P&L is computed on 2 MNQ.
+
+```json
+[
+  {
+    "date": "Dec 30",
+    "setup": "A+ long",
+    "side": "long",
+    "entry": 28105,
+    "stop": 28050,
+    "outcome": "loss",
+    "exit": 28050,
+    "result": "Lost if taken after 8:50 AM CT.",
+    "lean": "Trend day down",
+    "actual": "Trend day down to 27,717.50 by 1:00 PM CT"
+  }
+]
+```
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `date` | string | Short date, e.g. `"Dec 30"` |
+| `setup` | string | Setup name |
+| `side` | `"long"` \| `"short"` | Direction |
+| `entry` | number | NQ entry |
+| `stop` | number | NQ stop |
+| `outcome` | `"win"` \| `"loss"` \| `"no fill"` | Result |
+| `exit` | number \| `null` | Exit price if filled; `null` if no fill |
+| `result` | string | Plain description |
+| `lean` | string | Trend/chop lean that day; `""` if none |
+| `actual` | string | What the day actually did; `""` if none |
+
+## `data/journal.json`
+
+Real trades only. Routines that refresh `day.json` or `log.json` must leave this file untouched. Start empty; never add sample trades.
+
+```json
+[
+  {
+    "id": "2026-12-31-1",
+    "date": "2026-12-31",
+    "setupType": "A+",
+    "setupName": "A+ long pullback",
+    "side": "long",
+    "contracts": 2,
+    "instrument": "MNQ",
+    "entryTime": "9:05 AM",
+    "entry": 28105,
+    "stop": 28050,
+    "target": 28160,
+    "exitTime": "9:22 AM",
+    "exit": 28160,
+    "notes": "Followed the plan.",
+    "planRating": 5
+  }
+]
+```
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | string | Unique id, e.g. `"2026-12-31-1"` |
+| `date` | string | Trading day, `"YYYY-MM-DD"`, CT |
+| `setupType` | `"A+"` \| `"B"` \| `"C"` \| `"other"` | Setup bucket |
+| `setupName` | string | Free-text name; `""` if none |
+| `side` | `"long"` \| `"short"` | Direction |
+| `contracts` | number | Contract count, e.g. `2` |
+| `instrument` | `"MNQ"` \| `"NQ"` | MNQ = $2/pt, NQ = $20/pt, times `contracts` |
+| `entryTime` | string | CT, e.g. `"9:05 AM"` |
+| `entry` | number | Entry price |
+| `stop` | number | Stop price |
+| `target` | number \| `null` | Target, if set |
+| `exitTime` | string | CT; `""` if still open |
+| `exit` | number \| `null` | `null` if still open (excluded from P&L) |
+| `notes` | string | Plan adherence, mistakes, context |
+| `planRating` | `1` \| `2` \| `3` \| `4` \| `5` \| `null` | How well the plan was followed |
+
+Points, dollars, and R are computed from these fields. An empty array `[]` shows the empty journal and stats states.
+
+## `data/archive/YYYY-MM-DD.json`
+
+Optional. Same schema as `day.json`. The `/archive` page lists every matching file and renders it. Chart images still live in `public/charts/` and are referenced by `chart.src`.

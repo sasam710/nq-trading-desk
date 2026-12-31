@@ -1,0 +1,62 @@
+[
+  {
+    "date": "Dec 28",
+    "setup": "A+ short",
+    "side": "short",
+    "entry": 28060,
+    "stop": 28120,
+    "outcome": "loss",
+    "exit": 28120,
+    "result": "A resting order would have filled and been stopped (high 28,131). A rejection entry never set up cleanly.",
+    "lean": "",
+    "actual": ""
+  },
+  {
+    "date": "Dec 29",
+    "setup": "A+ long",
+    "side": "long",
+    "entry": 28085,
+    "stop": 28030,
+    "outcome": "no fill",
+    "exit": null,
+    "result": "Missed by 2.75 points at the opening-range low of 28,087.75.",
+    "lean": "",
+    "actual": ""
+  },
+  {
+    "date": "Dec 30",
+    "setup": "A+ long",
+    "side": "long",
+    "entry": 28105,
+    "stop": 28050,
+    "outcome": "loss",
+    "exit": 28050,
+    "result": "Lost if taken after 8:50 AM CT.",
+    "lean": "Trend day down",
+    "actual": "Trend day down to 27,717.50 by 1:00 PM CT"
+  },
+  {
+    "date": "Dec 30",
+    "setup": "Breakdown short",
+    "side": "short",
+    "entry": 28080,
+    "stop": 28140,
+    "outcome": "win",
+    "exit": 27975,
+    "result": "Triggered on the 9:00 AM CT close below 28,087; hit T1 at 28,021 (+$236) and T2 at 27,975 (+$420).",
+    "lean": "Trend day down",
+    "actual": "Trend day down to 27,717.50 by 1:00 PM CT"
+  },
+  {
+    "date": "Dec 30",
+    "setup": "B short (failed retest)",
+    "side": "short",
+    "entry": 27970,
+    "stop": 28025,
+    "outcome": "no fill",
+    "exit": null,
+    "result": "Didn't trigger. Closest retest was 27,961.75 at 9:55 AM CT; the 9:50 bar briefly spiked to 27,989.",
+    "lean": "Trend day down",
+    "actual": "Trend day down to 27,717.50 by 1:00 PM CT"
+  }
+]

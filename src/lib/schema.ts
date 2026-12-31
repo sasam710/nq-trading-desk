@@ -113,7 +113,7 @@ export const logRowSchema = z.object({
 
 export const logSchema = z.array(logRowSchema);
 
-export const journalEntrySchema = z.object({
+const journalEntryBaseSchema = z.object({
   id: z.string(),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "date must be YYYY-MM-DD"),
   setupType: z.enum(["A+", "B", "C", "other"]),
@@ -130,6 +130,19 @@ export const journalEntrySchema = z.object({
   notes: z.string(),
   planRating: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5), z.null()]),
 });
+
+const journalAggregateSchema = journalEntryBaseSchema.extend({
+  side: z.literal("mixed"),
+  entry: z.null(),
+  stop: z.null(),
+  exit: z.null(),
+  pnlOverride: z.number(),
+});
+
+export const journalEntrySchema = z.union([
+  journalEntryBaseSchema.extend({ pnlOverride: z.never().optional() }),
+  journalAggregateSchema,
+]);
 
 export const journalSchema = z.array(journalEntrySchema);
 

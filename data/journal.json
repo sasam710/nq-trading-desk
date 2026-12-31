@@ -32,5 +32,23 @@
     "exit": 27720,
     "notes": "Test trade to check TradingView/Tradovate execution; fees ~$1.82 RT. MNQH7, market orders. Exact times not recorded; times shown are approximate (around 1:00 AM CT). No stop — test trade; stop is recorded as the entry price only because the journal requires a number. No target was used. Later test trades (details not logged) gave back the gains; account back to ~$25,000.",
     "planRating": null
+  },
+  {
+    "id": "2026-12-31-3",
+    "date": "2026-12-31",
+    "setupType": "other",
+    "setupName": "Practice session (20 scalps)",
+    "side": "mixed",
+    "contracts": 41,
+    "instrument": "MNQ",
+    "entryTime": "1:09 PM",
+    "entry": null,
+    "stop": null,
+    "target": null,
+    "exitTime": "2:36 PM",
+    "exit": null,
+    "notes": "Aggregate of 20 MNQH7 round trips from 1:09 to 2:36 PM CT: 14 wins, 5 losses, 1 scratch; +$70 gross. 41 contracts bought and sold in total (shown as the contract count), up to 4 MNQ at once. All market orders, with no stop or target attached. Tradovate equity at 2:45 PM CT was $25,080.08, so this entry records +$80.08 net from the account. The CSV gives +$70 gross and doesn't reconcile to that equity change; the CSV may be incomplete. Fees (~$75 on 41 contracts) roughly equalled the gross; the two biggest losses, −$86.50 at 13:30 and −$120.50 at 13:38 on 4 MNQ, had no stop; all trades came after the 12:30 cutoff; an NQ mini order was rejected because Miami is micros only.",
+    "planRating": null,
+    "pnlOverride": 80.08
   }
 ]

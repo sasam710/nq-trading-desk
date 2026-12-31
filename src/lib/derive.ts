@@ -5,6 +5,8 @@ import {
   EVAL_START,
   firstSentence,
   logDate,
+  px,
+  usd,
 } from "./format";
 import type { Day, JournalEntry, LogRow, Setup } from "./schema";
 
@@ -87,17 +89,27 @@ export const dollarsOfLog = (r: LogRow) =>
 export const perPoint = (j: JournalEntry) => (j.instrument === "NQ" ? 20 : 2) * j.contracts;
 
 export const jPoints = (j: JournalEntry) =>
-  j.exit === null ? null : j.side === "long" ? j.exit - j.entry : j.entry - j.exit;
-
+  j.pnlOverride !== undefined || j.exit === null || j.entry === null ? null : j.side === "long" ? j.exit - j.entry : j.entry - j.exit;
 export const jDollars = (j: JournalEntry) => {
+  if (j.pnlOverride !== undefined) return j.pnlOverride;
   const p = jPoints(j);
   return p === null ? null : p * perPoint(j);
 };
-
 export const jR = (j: JournalEntry) => {
   const p = jPoints(j);
+  if (p === null || j.entry === null || j.stop === null) return null;
   const risk = Math.abs(j.entry - j.stop);
-  return p === null || risk === 0 ? null : p / risk;
+  return risk === 0 ? null : p / risk;
+};
+export const jIsClosed = (j: JournalEntry) => j.exit !== null || j.pnlOverride !== undefined;
+export const jSize = (j: JournalEntry) => j.pnlOverride !== undefined ? j.contracts + " " + j.instrument + " total" : j.contracts + " " + j.instrument;
+export const jPrice = (n: number, time: string) => px(n) + (time ? " · " + time : "");
+export const jEntryText = (j: JournalEntry) => j.entry === null ? "–" + (j.entryTime ? " · " + j.entryTime : "") : jPrice(j.entry, j.entryTime);
+export const jExitText = (j: JournalEntry) => j.exit !== null ? jPrice(j.exit, j.exitTime) : j.pnlOverride !== undefined ? "–" + (j.exitTime ? " · " + j.exitTime : "") : "Open";
+export const signedMoney = (n: number) => (n < 0 ? "−$" : "$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(Math.round(n * 100) / 100) ? 0 : 2, maximumFractionDigits: 2 });
+export const signedPnl = (j: JournalEntry) => {
+  const d = jDollars(j);
+  return d === null ? "–" : j.pnlOverride !== undefined ? (d < 0 ? "−$" : "+$") + Math.abs(d).toFixed(2) : usd(d);
 };
 
 export type DayPnl = { date: string; pnl: number; trades: number };
@@ -105,7 +117,7 @@ export type DayPnl = { date: string; pnl: number; trades: number };
 export function journalDays(journal: JournalEntry[]): DayPnl[] {
   const map = new Map<string, DayPnl>();
   journal
-    .filter((j) => j.exit !== null)
+    .filter((j) => jIsClosed(j))
     .forEach((j) => {
       const d = map.get(j.date) ?? { date: j.date, pnl: 0, trades: 0 };
       d.pnl += jDollars(j) ?? 0;
@@ -118,7 +130,7 @@ export function journalDays(journal: JournalEntry[]): DayPnl[] {
 export function evalStats(journal: JournalEntry[]) {
   const current = journal.filter((j) => j.date >= EVAL_SINCE);
   const days = journalDays(current);
-  const closed = current.filter((j) => j.exit !== null);
+  const closed = current.filter((j) => jIsClosed(j));
   // The gains from these two Dec 31 platform tests were given back by later
   // test trades whose details weren't logged. Both remain visible in the journal.
   const offsetTests = ["2026-12-31-1", "2026-12-31-2"];

@@ -238,7 +238,9 @@ Real trades only. Routines that refresh `day.json` or `log.json` must leave this
 | `notes` | string | Plan adherence, mistakes, context |
 | `planRating` | `1` \| `2` \| `3` \| `4` \| `5` \| `null` | How well the plan was followed |
 
-Points, dollars, and R are computed from these fields. An empty array `[]` shows the empty journal and stats states.
+Aggregate session only: add `pnlOverride` (a number, net dollar P&L), set `side` to `"mixed"`, and set `entry`, `stop` and `exit` to `null`. The override is used directly as the closed entry's P&L; set `contracts` to the total number of contracts traded. Ordinary entries omit `pnlOverride`.
+
+Points, dollars, and R are computed from these fields unless `pnlOverride` is set. An empty array `[]` shows the empty journal and stats states.
 
 ## `data/archive/YYYY-MM-DD.json`
 

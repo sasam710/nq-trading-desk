@@ -195,23 +195,25 @@ export function Meter({ pct, color, marker }: { pct: number; color: string; mark
 }
 
 export function TradeBar({ j }: { j: JournalEntry }) {
-  const pts = [j.entry, j.stop, ...(j.target !== null ? [j.target] : []), ...(j.exit !== null ? [j.exit] : [])];
+  const { entry: barEntry, stop: barStop } = j;
+  if (barEntry === null || barStop === null) return null;
+  const pts = [barEntry, barStop, ...(j.target !== null ? [j.target] : []), ...(j.exit !== null ? [j.exit] : [])];
   const lo = Math.min(...pts);
   const hi = Math.max(...pts);
   const span = Math.max(hi - lo, 1);
   const x = (p: number) => 20 + ((p - lo) / span) * 360;
   const marks: { p: number; c: string; t: string }[] = [
-    { p: j.stop, c: "var(--red)", t: "Stop" },
-    { p: j.entry, c: "var(--blue)", t: "Entry" },
+    { p: barStop, c: "var(--red)", t: "Stop" },
+    { p: barEntry, c: "var(--blue)", t: "Entry" },
     ...(j.target !== null ? [{ p: j.target, c: "var(--green)", t: "Target" }] : []),
     ...(j.exit !== null ? [{ p: j.exit, c: "var(--now)", t: "Exit" }] : []),
   ];
   return (
     <svg viewBox="0 0 400 64" width="100%" role="img" aria-label="Entry, stop, target and exit" className="block">
       <line x1={20} x2={380} y1={26} y2={26} stroke="var(--line-strong)" strokeWidth={4} strokeLinecap="round" />
-      <line x1={Math.min(x(j.entry), x(j.stop))} x2={Math.max(x(j.entry), x(j.stop))} y1={26} y2={26} stroke="var(--red)" strokeWidth={4} opacity={0.5} />
+      <line x1={Math.min(x(barEntry), x(barStop))} x2={Math.max(x(barEntry), x(barStop))} y1={26} y2={26} stroke="var(--red)" strokeWidth={4} opacity={0.5} />
       {j.target !== null ? (
-        <line x1={Math.min(x(j.entry), x(j.target))} x2={Math.max(x(j.entry), x(j.target))} y1={26} y2={26} stroke="var(--green)" strokeWidth={4} opacity={0.5} />
+        <line x1={Math.min(x(barEntry), x(j.target))} x2={Math.max(x(barEntry), x(j.target))} y1={26} y2={26} stroke="var(--green)" strokeWidth={4} opacity={0.5} />
       ) : null}
       {marks.map((m, i) => (
         <g key={i}>

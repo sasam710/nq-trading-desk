@@ -15,6 +15,12 @@ import {
 import { DISCLAIMER, RULES } from "@/lib/constants";
 import {
   aPlusState,
+  jEntryText,
+  jExitText,
+  jIsClosed,
+  jSize,
+  signedMoney,
+  signedPnl,
   allSetups,
   bestCallLine,
   biasDir,
@@ -188,23 +194,24 @@ function EvalPanel({ journal }: { journal: JournalEntry[] }) {
       <div className="w-full">
         <span className="tile-label">Tradeify Miami $25K evaluation{empty ? " · no journal trades yet" : ""}</span>
         <div className="text-sm text-muted">Dec 31 platform tests: later test trades gave back the initial gains, leaving the account at about $25,000. Those initial test gains are excluded from this panel.</div>
+        <div className="text-sm text-muted">The Dec 31 afternoon practice session is recorded at net account P&L (+$80.08). Price-based journal entries do not deduct fees.</div>
       </div>
       <div className="flex min-w-[200px] flex-1 flex-col gap-1.5">
         <span className="tile-label">Profit target</span>
         <span className="mono text-xl font-bold">
-          {money0(Math.max(total, 0))} / {money0(EVAL_TARGET)}
+          {signedMoney(Math.max(total, 0))} / {money0(EVAL_TARGET)}
         </span>
         <Meter pct={(Math.max(total, 0) / EVAL_TARGET) * 100} color="var(--green)" />
-        <span className="text-sm text-muted">{Math.round((Math.max(total, 0) / EVAL_TARGET) * 100)}% of the way there · pass at {money0(EVAL_START + EVAL_TARGET)}</span>
+        <span className="text-sm text-muted">{Math.round((Math.max(total, 0) / EVAL_TARGET) * 100)}% of the way there · {signedMoney(Math.max(0, EVAL_TARGET - total))} to go · pass at {money0(EVAL_START + EVAL_TARGET)}</span>
       </div>
       <div className="flex min-w-[200px] flex-1 flex-col gap-1.5">
         <span className="tile-label">Buffer above static floor</span>
         <span className={`mono text-xl font-bold ${buffer < 400 ? "text-down" : ""}`}>
-          {money0(buffer)}
+          {signedMoney(buffer)}
         </span>
         <Meter pct={(buffer / EVAL_DD) * 100} color={buffer < 400 ? "var(--red)" : "var(--green)"} />
         <span className="text-sm text-muted">
-          Balance {money0(bal)} · static floor {money0(floor)} (never moves up)
+          Balance {signedMoney(bal)} · static floor {money0(floor)} (never moves up)
         </span>
       </div>
       <div className="flex min-w-[200px] flex-1 flex-col gap-1.5">
@@ -214,14 +221,14 @@ function EvalPanel({ journal }: { journal: JournalEntry[] }) {
         <span className="text-sm text-muted">
           {total >= EVAL_STEP_UP
             ? "Up at least " + money0(EVAL_STEP_UP) + " · never over $250"
-            : money0(Math.max(total, 0)) + " / " + money0(EVAL_STEP_UP) + " profit, then about $200 · never over $250"}
+            : signedMoney(Math.max(total, 0)) + " / " + money0(EVAL_STEP_UP) + " profit, then about $200 · never over $250"}
         </span>
       </div>
       <div className="flex min-w-[200px] flex-1 flex-col gap-1.5">
         <span className="tile-label">Days traded</span>
         <span className="mono text-xl font-bold">{days.length}</span>
         <span className="text-sm text-muted">
-          {closed.length} {closed.length === 1 ? "closed trade" : "closed trades"} · no minimum · eval cost {money0(EVAL_COST)}
+          {closed.length} {closed.length === 1 ? "closed journal entry" : "closed journal entries"} · no minimum · eval cost {money0(EVAL_COST)}
         </span>
       </div>
     </div>
@@ -235,17 +242,17 @@ function TradeCard({ j }: { j: JournalEntry }) {
   return (
     <div className="panel flex flex-col gap-2 p-4">
       <div className="flex flex-wrap items-center gap-2">
-        <Badge text={j.side.toUpperCase()} tone={j.side === "long" ? "up" : "down"} />
+        <Badge text={j.side.toUpperCase()} tone={j.side === "long" ? "up" : j.side === "short" ? "down" : "muted"} />
         <span className="font-bold">
           {j.setupType}
           {j.setupName ? " · " + j.setupName : ""}
         </span>
         <span className="text-sm text-muted">
-          {fmtDay(j.date)} · {j.contracts} {j.instrument}
+          {fmtDay(j.date)} · {jSize(j)}
         </span>
       </div>
       <div className={`mono text-[26px] font-bold ${d === null ? "text-muted" : d >= 0 ? "text-up" : "text-down"}`}>
-        {d === null ? "Open" : usd(d)}
+        {d === null ? "Open" : signedPnl(j)}
       </div>
       <div className="text-sm text-muted">
         {(p === null ? "" : Math.round(p * 100) / 100 + " pts · ") +
@@ -334,7 +341,7 @@ export function Desk({
   const wins = filled.filter((r) => r.outcome === "win").length;
   const net = filled.reduce((sum, r) => sum + (dollarsOfLog(r) ?? 0), 0);
 
-  const jClosed = journal.filter((j) => j.exit !== null).sort((x, y) => (x.date + x.entryTime).localeCompare(y.date + y.entryTime));
+  const jClosed = journal.filter((j) => jIsClosed(j)).sort((x, y) => (x.date + x.entryTime).localeCompare(y.date + y.entryTime));
   const jDays = journalDays(journal);
   const jWins = jClosed.filter((j) => (jDollars(j) ?? 0) > 0);
   const jLosses = jClosed.filter((j) => (jDollars(j) ?? 0) < 0);
@@ -560,14 +567,14 @@ export function Desk({
                     return [
                       fmtDay(j.date),
                       j.setupType + (j.setupName ? " · " + j.setupName : ""),
-                      <span key="side" className={j.side === "long" ? "text-up" : "text-down"}>
+                      <span key="side" className={j.side === "long" ? "text-up" : j.side === "short" ? "text-down" : "text-muted"}>
                         {j.side.toUpperCase()}
                       </span>,
-                      j.contracts + " " + j.instrument,
-                      px(j.entry) + (j.entryTime ? " · " + j.entryTime : ""),
-                      j.exit === null ? "Open" : px(j.exit) + (j.exitTime ? " · " + j.exitTime : ""),
+                      jSize(j),
+                      jEntryText(j),
+                      jExitText(j),
                       p === null ? "–" : String(Math.round(p * 100) / 100),
-                      d === null ? "–" : <span className={d >= 0 ? "text-up" : "text-down"}>{usd(d)}</span>,
+                      d === null ? "–" : <span className={d >= 0 ? "text-up" : "text-down"}>{signedPnl(j)}</span>,
                       r === null ? "–" : r.toFixed(2) + "R",
                       j.planRating === null ? "–" : j.planRating + "/5",
                     ];

@@ -119,7 +119,10 @@ export function evalStats(journal: JournalEntry[]) {
   const current = journal.filter((j) => j.date >= EVAL_SINCE);
   const days = journalDays(current);
   const closed = current.filter((j) => j.exit !== null);
-  const total = days.reduce((s, d) => s + d.pnl, 0);
+  // The gains from these two Dec 31 platform tests were given back by later
+  // test trades whose details weren't logged. Both remain visible in the journal.
+  const offsetTests = ["2026-12-31-1", "2026-12-31-2"];
+  const total = closed.filter((j) => !offsetTests.includes(j.id)).reduce((s, j) => s + (jDollars(j) ?? 0), 0);
   // Static drawdown: the floor stays at $24,000.
   const bal = EVAL_START + total;
   const floor = EVAL_FLOOR;

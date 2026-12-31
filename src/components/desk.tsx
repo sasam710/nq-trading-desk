@@ -187,6 +187,7 @@ function EvalPanel({ journal }: { journal: JournalEntry[] }) {
     <div className="panel flex flex-wrap gap-x-7 gap-y-4 p-4">
       <div className="w-full">
         <span className="tile-label">Tradeify Miami $25K evaluation{empty ? " · no journal trades yet" : ""}</span>
+        <div className="text-sm text-muted">Dec 31 platform tests: later test trades gave back the initial gains, leaving the account at about $25,000. Those initial test gains are excluded from this panel.</div>
       </div>
       <div className="flex min-w-[200px] flex-1 flex-col gap-1.5">
         <span className="tile-label">Profit target</span>

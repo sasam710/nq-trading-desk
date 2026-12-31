@@ -30,7 +30,7 @@
     "target": null,
     "exitTime": "~01:00",
     "exit": 27720,
-    "notes": "Test trade to check TradingView/Tradovate execution; fees ~$1.82 RT. MNQH7, market orders. Exact times not recorded; times shown are approximate (around 1:00 AM CT). No stop — test trade; stop is recorded as the entry price only because the journal requires a number. No target was used.",
+    "notes": "Test trade to check TradingView/Tradovate execution; fees ~$1.82 RT. MNQH7, market orders. Exact times not recorded; times shown are approximate (around 1:00 AM CT). No stop — test trade; stop is recorded as the entry price only because the journal requires a number. No target was used. Later test trades (details not logged) gave back the gains; account back to ~$25,000.",
     "planRating": null
   }
 ]

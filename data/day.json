@@ -1,15 +1,15 @@
 {
   "date": "Thursday, Dec 31, 2026",
-  "updatedAt": "9:50 AM CT",
+  "updatedAt": "11:22 AM CT",
   "status": "post-open",
-  "statusLine": "Post-open: trend day down so far. The A+ short triggered at 8:45 but was stopped by the 8:55 squeeze; price has since broken the IB low.",
-  "price": 27465,
-  "priceAsOf": "9:47 AM CT",
+  "statusLine": "11:00 midday check: trend day down holds. Session low 27,338.75 at 10:55; price has chopped 27,339–27,404 around the Dec 18 low since 10:25. The post-open IB-low short never got its bounce (dead).",
+  "price": 27350,
+  "priceAsOf": "11:20 AM CT",
   "prevClose": 27799.75,
   "biasWord": "bearish",
   "aPlusResult": "lost",
-  "bias": "Bearish: opened inside yesterday's range, broke its low, a big red first 15-minute candle, below VWAP, and the IB low has broken.",
-  "context": "Oil jumped about 6% overnight after a New York Times report that the White House is weighing new strikes on Iran. Fed minutes hinted at further rate hikes, the 10-year is near 5.06%, and VIX is up to about 17.7. Nasdaq-100 futures were down about 1.1% early. It's the last trading day of 2026, so liquidity may be thin, and Friday Jan 1 is a holiday.",
+  "bias": "Bearish: trend day down. Price never got back above the broken IB low (27,530.75), it's about 270 pts under VWAP (~27,619), and it has broken the Dec 18 low.",
+  "context": "Oil jumped about 6% overnight after a New York Times report that the White House is weighing new strikes on Iran. Fed minutes hinted at further rate hikes, the 10-year is near 5.06%, and VIX is up to about 17.7. Nasdaq-100 futures were down about 1.1% early. It's the last trading day of 2026, so liquidity may be thin, and Friday Jan 1 is a holiday. Midday: Nasdaq-100 about −1.5% (12:07 PM ET quote). Bond market closes early at 1:00 PM CT (SIFMA). No data or Fed events left today.",
   "aPlus": {
     "name": "A+ short: failed retest of yesterday's low",
     "side": "short",
@@ -46,9 +46,9 @@
     }
   ],
   "noTradeZone": "Wait zone: 27,585–27,615, right on the overnight low, where breakdown and bounce traders collide. No entries before 8:45 AM CT (the first 15-minute candle), and no new entries after 12:30 PM CT on the thin year-end afternoon.",
-  "bestCall": "If you took the A+, that was today's one full loss, so stop for the day. If you didn't, the only trade is a short on a failed retest of the IB low (27,525 entry). Don't buy the dip and don't chase the lows.",
-  "bestCallShort": "Took the A+? You're done for today. Otherwise only a failed retest of the IB low near 27,525.",
-  "nextKeyTime": "11:00 AM CT midday check",
+  "bestCall": "Took the A+? You're done for today. If not, the only trade left is a short on a failed bounce into 27,435–27,450 (entry 27,440, stop 27,477) before 12:30 PM CT. If price stays pinned near the lows, no trade is the best call; don't sell the lows.",
+  "bestCallShort": "Took the A+? Done. Otherwise only a failed bounce into 27,435–27,450 (sell 27,440) before 12:30, or no trade.",
+  "nextKeyTime": "12:30 PM CT no new entries",
   "keyTimes": [
     {
       "time": "7:30 AM CT",
@@ -69,6 +69,10 @@
     {
       "time": "12:30 PM CT",
       "event": "No new entries after this"
+    },
+    {
+      "time": "1:00 PM CT",
+      "event": "Bond market early close (SIFMA); thinner afternoon"
     },
     {
       "time": "2:45 PM CT",
@@ -147,17 +151,31 @@
     },
     {
       "price": 27448.75,
-      "label": "Session low (9:45)",
-      "kind": "support",
-      "why": "Low so far.",
-      "watch": "The post-open short's T2 sits just above it."
+      "label": "9:40 low (broken 10:00)",
+      "kind": "resistance",
+      "why": "The 9:40 low held until the 10:00 candle broke it; no 5-minute high has been back above it since.",
+      "watch": "Midday short zone: a failed bounce into 27,435–27,450."
+    },
+    {
+      "price": 27404.25,
+      "label": "11:00 high (range top)",
+      "kind": "resistance",
+      "why": "Top of the 10:25–11:15 chop range.",
+      "watch": "The midday short's T1 (27,403) is here. A 15-minute close above it would show the chop turning into a bounce."
     },
     {
       "price": 27370.75,
-      "label": "Dec 18 low",
+      "label": "Dec 18 low (broken 10:25)",
+      "kind": "pivot",
+      "why": "Daily swing low; price has chopped around it since 10:25.",
+      "watch": "Midday short's T2 (27,366) is just under it. Closes under it keep the trend-down read."
+    },
+    {
+      "price": 27338.75,
+      "label": "Session low (10:55)",
       "kind": "support",
-      "why": "The next swing low on the daily chart.",
-      "watch": "The target if the breakdown turns into a full trend day."
+      "why": "Low of the day so far.",
+      "watch": "A break opens new lows. Don't chase it; wait for a bounce to sell, or stand aside."
     }
   ],
   "trends": [
@@ -184,7 +202,7 @@
     {
       "frame": "Post-open bias",
       "bias": "Bearish",
-      "note": "Trend day down: sell failed bounces into the broken IB low; don't buy dips."
+      "note": "Trend day down holds at 11:00: lower lows to 27,338.75; sell failed bounces only, don't buy dips."
     }
   ],
   "checklist": {
@@ -203,13 +221,13 @@
       },
       {
         "clue": "3. Side of VWAP at 9:00",
-        "reading": "Below: the 9:00 5-minute candle closed at 27,638.75 with VWAP about 27,715. VWAP is now about 27,680 and price is well below it. Most days revisit VWAP later, so this isn't a trend signal on its own.",
+        "reading": "Below: the 9:00 5-minute candle closed at 27,638.75 with VWAP about 27,715. At 11:15 VWAP was about 27,619.48, with price about 270 pts below it. Most days revisit VWAP later, so this isn't a trend signal on its own.",
         "status": "met",
         "lean": "Supports down"
       },
       {
         "clue": "4. IB break",
-        "reading": "IB 27,530.75–27,788.00. The low broke at about 9:35 (session low 27,448.75 by 9:45). After a one-side break the other side held about 86% of the time, so a return to 27,788 is unlikely.",
+        "reading": "IB 27,530.75–27,788.00. The low broke on the 9:30 candle and no bar has come back above it; session low 27,338.75 at 10:55. The IB high is untouched since 8:30.",
         "status": "met",
         "lean": "Trend down"
       },
@@ -220,11 +238,11 @@
         "lean": "Trend-friendly"
       }
     ],
-    "lean": "Trend day down. Trade with the IB-low break (sell failed bounces) and don't fade back toward VWAP or the IB high. A filter, not a trade signal.",
+    "lean": "Still a trend day down at 11:00 (one IB side broken, lower lows, far below VWAP), though price has paused in a 27,339–27,404 range since 10:25. Sell failed bounces only; don't fade toward VWAP. A filter, not a trade signal.",
     "actual": ""
   },
   "postOpen": {
-    "asOf": "9:47 AM CT",
+    "asOf": "11:20 AM CT",
     "aPlusStatus": "dead",
     "aPlusNote": "Triggered, then stopped. The 8:45 5-minute candle bounced to 27,651.25 and closed at 27,605.50 (under 27,620). The 8:55 candle squeezed to 27,711.75 through the 27,657 stop: about −$148 on 2 MNQ (plus about $3.64 fees) if filled at 27,620. Price then fell through both targets by 9:25.",
     "openingRange": {
@@ -233,40 +251,40 @@
     },
     "ibHigh": 27788,
     "ibLow": 27530.75,
-    "ibNote": "IB 257.25 pts (about 0.93%), wide. The low broke at about 9:35; the high is likely to hold.",
+    "ibNote": "IB 257.25 pts (about 0.93%), wide. The low broke on the 9:30 candle and has held as resistance (highest later high 27,516 at 9:35); the high is untouched.",
     "sessionHigh": 27788,
-    "sessionLow": 27448.75,
-    "vwap": 27679.92,
+    "sessionLow": 27338.75,
+    "vwap": 27619.48,
     "moved": [
-      "The IB low (27,530.75) broke and is now the key resistance; 27,500 is gone.",
-      "Yesterday's low 27,630.50 and the overnight low 27,578–27,585 are now overhead resistance.",
-      "Next support: the Dec 18 low at 27,370.75.",
-      "The C breakdown short (sell 27,570 on a failed retest) would have just filled on the 9:30 candle (high 27,571.50) and has since reached T2 27,496 (about +$296): approximate, the fill margin was only 1.5 pts.",
-      "Jobless claims came in at 188K (forecast about 190K): no surprise."
+      "The post-open IB-low short (sell 27,525) is dead: after the 9:30 close at 27,506.25, price never bounced back into 27,520–27,535 (highest later high 27,516 at 9:35).",
+      "The 27,448.75 low broke on the 10:00 candle and the Dec 18 low (27,370.75) on the 10:25 candle. Session low 27,338.75 at 10:55.",
+      "Since 10:25 price has chopped 27,338.75–27,404.25 around the Dec 18 low.",
+      "The C breakdown short (sell 27,570) reached T2 27,496 on the 9:35 candle (about +$296): approximate, the fill margin was only 1.5 pts.",
+      "No market-moving news since 9:30 that I found; Nasdaq-100 about −1.5%. Bonds close early at 1:00 PM CT."
     ],
     "betterSetup": {
-      "name": "Post-open short: failed retest of the IB low",
+      "name": "Midday short: failed retest of 27,448.75",
       "side": "short",
-      "trigger": "Price bounces into 27,520–27,535 (the broken IB low) and a 5-minute candle closes back under 27,525.",
-      "entry": 27525,
-      "stop": 27562,
-      "t1": 27488,
-      "t2": 27451,
-      "note": "37-pt stop = −$148 on 2 MNQ; T1 +$148 (1R), T2 +$296 (2R). T2 is about the 27,448.75 session low. Skip it if price runs straight to 27,371 without a bounce, or if a 15-minute candle closes back above 27,575."
+      "trigger": "Before 12:30 PM CT, price bounces into 27,435–27,450 (the 9:40 low that broke at 10:00) and a 5-minute candle closes back under 27,440.",
+      "entry": 27440,
+      "stop": 27477,
+      "t1": 27403,
+      "t2": 27366,
+      "note": "37-pt stop = −$148 on 2 MNQ; T1 +$148 (1R, about the 11:00 high 27,404.25), T2 +$296 (2R). Skip it if a 15-minute candle closes above 27,480, or if price never bounces that far before 12:30."
     },
-    "betterSetupNote": "Only if you didn't take the A+. The rule is one trade a day, and stop after one full loss.",
-    "bestCall": "If you took the A+, that was today's one full loss, so stop for the day. If you didn't, the only trade is a short on a failed retest of the IB low (27,525 entry). Don't buy the dip and don't chase the lows."
+    "betterSetupNote": "Only if you didn't take the A+ (one trade a day; stop after one full loss). No entries after 12:30 PM CT.",
+    "bestCall": "Took the A+? You're done for today. If not, the only trade left is a short on a failed bounce into 27,435–27,450 (entry 27,440, stop 27,477) before 12:30 PM CT. If price stays pinned near the lows, no trade is the best call; don't sell the lows."
   },
   "watch": [
     "Took the A+ short and got stopped? That's today's one full loss; you're done.",
-    "Is price bouncing into 27,520–27,535 and failing? That's the post-open short (entry 27,525, stop 27,562).",
-    "A 15-minute close back above 27,575 weakens the trend-down read: stand aside.",
-    "Next support: 27,448.75 (session low), then 27,370.75 (Dec 18 low).",
+    "Is price bouncing into 27,435–27,450 and failing on a 5-minute close under 27,440? That's the midday short (stop 27,477, T1 27,403, T2 27,366).",
+    "A 15-minute close above 27,480 kills the midday short; back above 27,530.75 (IB low) puts the trend-down read in doubt.",
+    "New lows under 27,338.75? Don't chase them.",
     "No new entries after 12:30 PM CT. Flat by 2:45 PM CT."
   ],
   "chart": {
     "src": "/charts/nq-2026-12-31.png",
-    "alt": "TradingView MNQ1! 5-minute chart for Dec 31, 2026 post-open, with the 12/31 IB high 27,788 and IB low 27,530.75, the post-open short entry 27,525, stop 27,562, T1 27,488 and T2 27,451, and the key levels.",
-    "caption": "MNQ1! chart, Dec 31, 2026 at about 9:50 AM CT, post-open, with the 12/31 lines. Chart times are CT."
+    "alt": "TradingView MNQ1! 5-minute chart for Dec 31, 2026 at the 11:00 midday check, with the 12/31 IB high 27,788 and IB low 27,530.75, the midday short entry 27,440, stop 27,477, T1 27,403 and T2 27,366, and the key levels.",
+    "caption": "MNQ1! chart, Dec 31, 2026 at about 11:20 AM CT (midday check), with the 12/31 lines. Chart times are CT."
   }
 }

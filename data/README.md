@@ -25,7 +25,7 @@ Self-contained plan for the current session. Archive copies use the same schema.
 | --- | --- | --- |
 | `date` | string | Display date, e.g. `"Wednesday, Dec 30, 2026"` |
 | `updatedAt` | string | Last update time, CT, e.g. `"9:50 AM CT"` |
-| `status` | `"pre-open"` \| `"post-open"` | Session status |
+| `status` | `"pre-open"` \| `"post-open"` \| `"end-of-day"` | Session status. The 3:15 PM wrap-up sets `"end-of-day"`. Fallback: a `statusLine` starting with "End-of-day", "Day review" or "Wrap-up" is also treated as end-of-day. |
 | `statusLine` | string | One line describing the status |
 | `price` | number | NQ price at the update |
 | `priceAsOf` | string | Time of that price, CT |
@@ -128,6 +128,7 @@ A+ and post-open setup prices are added to the full ladder automatically.
 | `vwap` | number \| `null` | Session VWAP |
 | `moved` | string[] | What changed after the open |
 | `betterSetup` | Setup \| `null` | Later setup, if any |
+| `betterSetupAsOf` | string, optional | Check that gave `betterSetup`, e.g. `"9:30"` or `"11:00"`; keep the original time if carrying the setup forward. Fallback: derived from the setup name and current update. |
 | `betterSetupNote` | string | Note on that setup |
 | `bestCall` | string | Post-open recommendation |
 
@@ -241,6 +242,10 @@ Real trades only. Routines that refresh `day.json` or `log.json` must leave this
 Aggregate session only: add `pnlOverride` (a number, net dollar P&L), set `side` to `"mixed"`, and set `entry`, `stop` and `exit` to `null`. The override is used directly as the closed entry's P&L; set `contracts` to the total number of contracts traded. Ordinary entries omit `pnlOverride`.
 
 Points, dollars, and R are computed from these fields unless `pnlOverride` is set. An empty array `[]` shows the empty journal and stats states.
+
+## Top setup card
+
+The "At a glance" top card shows the morning A+ before the open. After the open it shows `postOpen.betterSetup` when set. If that is `null` and the morning A+ is finished, it shows no live setup and the best call. At end of day it lists each setup's outcome, using `log.json` where available.
 
 ## `data/archive/YYYY-MM-DD.json`
 

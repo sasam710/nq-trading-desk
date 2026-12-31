@@ -215,3 +215,101 @@ export function allSetups(day: Day): Setup[] {
   const po = day.postOpen;
   return [day.aPlus, ...day.others, ...(po && po.betterSetup ? [po.betterSetup] : [])];
 }
+
+export function isEndOfDay(day: Day): boolean {
+  if (day.status === "pre-open") return false;
+  return day.status === "end-of-day" || /^(end[- ]of[- ]day|day review|daily review|wrap[- ]up)\b/i.test(day.statusLine.trim());
+}
+
+export function glanceSetup(day: Day, log: LogRow[]) {
+  const po = day.postOpen;
+  const a = day.aPlus;
+  const today = log.filter((r) => r.date === logDate(day.date));
+  const findRow = (s: Setup) =>
+    today.find((r) => r.side === s.side && r.entry === s.entry && r.stop === s.stop) ??
+    today.find((r) => r.side === s.side && r.entry === s.entry);
+  const short = (text: string, max: number = 140) => {
+    const t = text.trim();
+    if (t.length <= max) return t;
+    const cut = t.slice(0, max);
+    const space = cut.lastIndexOf(" ");
+    return (space > 0 ? cut.slice(0, space) : cut).replace(/[,;:\s]+$/, "") + "…";
+  };
+  const summarize = (s: Setup, text: string, fallback: string) => {
+    const row = findRow(s);
+    const source = text.trim();
+    const clauses = source.split(/;|\.\s+/);
+    if (row) {
+      if (row.outcome === "no fill") return "no fill";
+      if (row.outcome === "loss") {
+        const clause = clauses.find((c) => /\bstop(?:ped)?\b/i.test(c) && /\b\d{1,2}:\d{2}\b/.test(c));
+        const time = clause?.match(/\b\d{1,2}:\d{2}\b/)?.[0];
+        const amount = source.match(/[−-]\$\d[\d,]*(?:\.\d+)?/)?.[0];
+        const d = row.exit === null ? null : (row.side === "long" ? row.exit - row.entry : row.entry - row.exit) * DOLLARS_PER_POINT;
+        const value = amount ? amount + (/on 2 MNQ/i.test(source) ? " on 2 MNQ" : "") : d === null ? "" : usd(d) + " on 2 MNQ";
+        return "stopped" + (time ? " at " + time : "") + (value ? " (" + value + ")" : "");
+      }
+      const d = row.exit === null ? null : (row.side === "long" ? row.exit - row.entry : row.entry - row.exit) * DOLLARS_PER_POINT;
+      return "won" + (d === null ? "" : " (" + usd(d) + " on 2 MNQ)");
+    }
+    if (source) return short(source);
+    return fallback;
+  };
+  const state = aPlusState(day, log);
+  const morning = "Morning A+ " + px(a.entry) + ": " + summarize(a, day.aPlusOutcome, po?.aPlusStatus ?? state);
+
+  let mode: "morning" | "live" | "none" | "review" = "morning";
+  const latest = (po?.bestCall || day.bestCall || "").trim();
+  const finished = state === "dead" || state === "lost" || state === "won" || po?.aPlusStatus === "dead";
+  if (day.status !== "pre-open") {
+    if (isEndOfDay(day)) mode = "review";
+    else if (po?.betterSetup) mode = "live";
+    else if (finished || /^(best call is\s*)?no[ -]trade\b/i.test(latest)) mode = "none";
+  }
+
+  const cleanTime = (t: string) => t.replace(/\s*(AM|PM)\b/ig, "").replace(/\s*CT\b/ig, "").trim();
+  let given = "";
+  if (po?.betterSetup) {
+    if (po.betterSetupAsOf) given = cleanTime(po.betterSetupAsOf);
+    else {
+      const run = (po.betterSetup.name + " | " + day.statusLine).toLowerCase();
+      if (/^midday|^11:00/.test(run) || /\|\s*11:00\s*(am)?\s*(ct)?\s*(midday|check)/.test(run)) given = "11:00";
+      else if (/^post-open|^9:30/.test(run)) given = "9:30";
+      else {
+        const m = po.asOf.match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+        if (m) {
+          let h = Number(m[1]);
+          if ((m[3] ?? "").toUpperCase() === "PM" && h < 12) h += 12;
+          given = h >= 11 ? "11:00" : "9:30";
+        } else given = cleanTime(po.asOf);
+      }
+    }
+  }
+
+  const review: { name: string; entry: number; outcome: string }[] = [];
+  if (mode === "review") {
+    const used = new Set<LogRow>();
+    const setups = [a, ...day.others, ...(po?.betterSetup ? [po.betterSetup] : [])];
+    setups.forEach((s, i) => {
+      const row = findRow(s);
+      if (row) used.add(row);
+      let outcome = "";
+      if (row) outcome = summarize(s, row.result, row.outcome);
+      else if (i === 0) outcome = summarize(s, day.aPlusOutcome, po?.aPlusStatus ?? state);
+      else outcome = "outcome not recorded in the setup log";
+      review.push({ name: (i === 0 ? "Morning " : "") + s.name, entry: s.entry, outcome: outcome });
+    });
+    today.filter((r) => !used.has(r)).forEach((r) => {
+      const fake: Setup = { name: r.setup, side: r.side, trigger: "", entry: r.entry, stop: r.stop, t1: r.entry, t2: r.entry, note: "" };
+      review.push({ name: r.setup, entry: r.entry, outcome: summarize(fake, r.result, r.outcome) });
+    });
+  }
+  return {
+    mode,
+    live: po?.betterSetup ?? null,
+    label: "Live setup" + (given ? ", from the " + given + " check" : ""),
+    morning,
+    bestCall: latest || day.bestCall,
+    review,
+  };
+}

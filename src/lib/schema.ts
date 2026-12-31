@@ -45,6 +45,7 @@ export const postOpenSchema = z.object({
   vwap: z.number().nullable(),
   moved: z.array(z.string()),
   betterSetup: setupSchema.nullable(),
+  betterSetupAsOf: z.string().optional(),
   betterSetupNote: z.string(),
   bestCall: z.string(),
 });
@@ -52,7 +53,7 @@ export const postOpenSchema = z.object({
 export const daySchema = z.object({
   date: z.string(),
   updatedAt: z.string(),
-  status: z.enum(["pre-open", "post-open"]),
+  status: z.enum(["pre-open", "post-open", "end-of-day"]),
   statusLine: z.string(),
   price: z.number(),
   priceAsOf: z.string(),

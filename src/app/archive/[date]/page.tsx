@@ -1,3 +1,4 @@
+import { isEndOfDay } from "@/lib/derive";
 import { notFound } from "next/navigation";
 import { DataError } from "@/components/data-error";
 import { Desk } from "@/components/desk";
@@ -30,7 +31,7 @@ export default async function ArchiveDayPage({ params }: { params: Promise<{ dat
     <>
       <SiteHeader
         date={day.date}
-        status={day.status === "post-open" ? "Post-open update" : "Pre-open plan"}
+        status={isEndOfDay(day) ? "End-of-day review" : day.status === "post-open" ? "Post-open update" : "Pre-open plan"}
         updatedAt={day.updatedAt}
       />
       <main className="desk-shell py-5 pb-16">

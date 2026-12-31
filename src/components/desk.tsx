@@ -26,6 +26,8 @@ import {
   biasDir,
   dollarsOfLog,
   evalStats,
+  glanceSetup,
+  isEndOfDay,
   jDollars,
   jPoints,
   jR,
@@ -329,6 +331,9 @@ export function Desk({
   const risk = riskPts(a);
   const riskCap = currentRiskCap(evalStats(journal).total);
   const sizedPerPoint = setupContracts(a, riskCap) * 2;
+  const glance = glanceSetup(day, log);
+  const liveSetup = glance.live;
+  const livePerPoint = liveSetup ? setupContracts(liveSetup, riskCap) * 2 : 0;
   const call = bestCallLine(day);
   const next = nextKeyTime(day);
   const lk = leanKind(day);
@@ -432,6 +437,7 @@ export function Desk({
             <div className="text-sm text-faint">As of {day.priceAsOf}</div>
           </div>
 
+{glance.mode === "morning" ? (
           <div className="flex flex-col gap-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="tile-label">A+ trade</span>
@@ -461,6 +467,42 @@ export function Desk({
             </div>
             <div className="text-sm text-faint">{setupSizeText(a, riskCap)}, ${sizedPerPoint} per point · current risk cap about ${riskCap}</div>
           </div>
+) : (
+<div className="flex flex-col gap-2.5">
+  {glance.mode === "live" && liveSetup ? (
+    <>
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="tile-label">{glance.label}</span>
+        <Badge text={liveSetup.side.toUpperCase()} tone={liveSetup.side === "long" ? "up" : "down"} />
+      </div>
+      <div className="text-base font-semibold">{liveSetup.name}</div>
+      <div className="flex flex-wrap gap-x-6 gap-y-3">
+        <PriceCell label={tag + " Live entry"} value={liveSetup.entry} sub="Entry" color="var(--blue)" />
+        <PriceCell label={tag + " Live stop"} value={liveSetup.stop} sub={ptsText(riskPts(liveSetup)) + " · " + usd(-riskPts(liveSetup) * livePerPoint)} color="var(--red)" />
+        <PriceCell label={tag + " Live T1"} value={liveSetup.t1} sub={usd(rewardPts(liveSetup, liveSetup.t1) * livePerPoint) + " · " + rText(liveSetup, liveSetup.t1)} color="var(--green)" />
+        <PriceCell label={tag + " Live T2"} value={liveSetup.t2} sub={usd(rewardPts(liveSetup, liveSetup.t2) * livePerPoint) + " · " + rText(liveSetup, liveSetup.t2)} color="var(--green)" />
+      </div>
+      <div className="text-sm text-faint">{setupSizeText(liveSetup, riskCap) + ", $" + livePerPoint + " per point · current risk cap about $" + riskCap}</div>
+      <div className="text-sm text-muted">{liveSetup.trigger}</div>
+    </>
+  ) : glance.mode === "review" ? (
+    <>
+      <div className="tile-label">End-of-day review</div>
+      <ul className="list-disc space-y-1.5 pl-5 text-sm">
+        {glance.review.map((r, i) => (
+          <li key={i}><span className="font-semibold">{r.name + " (" + px(r.entry) + ")"}</span>{": " + r.outcome}</li>
+        ))}
+      </ul>
+    </>
+  ) : (
+    <>
+      <div className="text-xl font-bold">No live setup: best call is no trade</div>
+      {glance.bestCall ? <div className="text-sm text-muted">{glance.bestCall}</div> : null}
+    </>
+  )}
+  {glance.mode !== "review" ? <div className="border-t border-line pt-2 text-sm text-muted">{glance.morning}</div> : null}
+</div>
+)}
 
           <div className="flex flex-col gap-2.5">
             <div className="tile-label">Trend or chop</div>
@@ -661,7 +703,7 @@ export function Desk({
           {[
             ["Date", day.date],
             ["Last updated", day.updatedAt],
-            ["Status", day.status === "post-open" ? "Post-open update" : "Pre-open plan"],
+            ["Status", isEndOfDay(day) ? "End-of-day review" : day.status === "post-open" ? "Post-open update" : "Pre-open plan"],
             ["NQ", px(day.price) + " at " + day.priceAsOf + " (QQQ ≈ " + qqq(day.price) + ")"],
           ].map(([label, value]) => (
             <div key={label}>

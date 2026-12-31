@@ -1,12 +1,27 @@
 import type { Setup } from "./schema";
 
-export const DOLLARS_PER_POINT = 4; // 2 MNQ at $2 per point each
+export const DOLLARS_PER_POINT = 4; // 2 MNQ at $2 per point each; historical log baseline
 export const QQQ_DIVISOR = 41.4;
-export const EVAL_START = 50000;
-export const EVAL_TARGET = 3000;
-export const EVAL_DD = 2000;
-export const EVAL_CONSISTENCY = 0.4;
-export const EVAL_DAY_CAP = 1200;
+export const EVAL_START = 25000;
+export const EVAL_TARGET = 1500;
+export const EVAL_DD = 1000;
+export const EVAL_FLOOR = EVAL_START - EVAL_DD; // static $24,000; never moves up
+export const EVAL_COST = 297;
+export const EVAL_STEP_UP = 500;
+export const EVAL_SINCE = "2026-12-31";
+
+export function currentRiskCap(total: number) {
+  return Math.min(250, total >= EVAL_STEP_UP ? 200 : 150);
+}
+
+export function setupContracts(s: Setup, cap: number) {
+  return Math.abs(s.entry - s.stop) * 4 <= Math.min(cap, 250) ? 2 : 1;
+}
+
+export function setupSizeText(s: Setup, cap: number) {
+  const n = setupContracts(s, cap);
+  return n + " MNQ" + (Math.abs(s.entry - s.stop) * n * 2 > cap ? ", over cap — skip" : "");
+}
 
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 

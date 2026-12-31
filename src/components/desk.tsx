@@ -31,11 +31,14 @@ import {
   snapshotLines,
 } from "@/lib/derive";
 import {
-  DOLLARS_PER_POINT,
-  EVAL_CONSISTENCY,
-  EVAL_DAY_CAP,
+  EVAL_COST,
   EVAL_DD,
+  EVAL_START,
+  EVAL_STEP_UP,
   EVAL_TARGET,
+  currentRiskCap,
+  setupContracts,
+  setupSizeText,
   fmtDay,
   money0,
   ptsText,
@@ -104,24 +107,26 @@ function Section({
   );
 }
 
-function setupRows(s: Setup) {
+function setupRows(s: Setup, cap: number) {
+  const pp = setupContracts(s, cap) * 2;
   return [
     ["Entry", px(s.entry), ""],
-    ["Stop", px(s.stop), ptsText(riskPts(s)) + ", " + usd(-riskPts(s) * DOLLARS_PER_POINT)],
-    ["T1", px(s.t1), ptsText(rewardPts(s, s.t1)) + ", " + usd(rewardPts(s, s.t1) * DOLLARS_PER_POINT) + " (" + rText(s, s.t1) + ")"],
-    ["T2", px(s.t2), ptsText(rewardPts(s, s.t2)) + ", " + usd(rewardPts(s, s.t2) * DOLLARS_PER_POINT) + " (" + rText(s, s.t2) + ")"],
+    ["Stop", px(s.stop), ptsText(riskPts(s)) + ", " + usd(-riskPts(s) * pp) + (riskPts(s) * pp > cap ? " (over cap — skip)" : "")],
+    ["T1", px(s.t1), ptsText(rewardPts(s, s.t1)) + ", " + usd(rewardPts(s, s.t1) * pp) + " (" + rText(s, s.t1) + ")"],
+    ["T2", px(s.t2), ptsText(rewardPts(s, s.t2)) + ", " + usd(rewardPts(s, s.t2) * pp) + " (" + rText(s, s.t2) + ")"],
   ];
 }
 
-function compactSetup(s: Setup) {
+function compactSetup(s: Setup, cap: number) {
   const risk = riskPts(s);
+  const pp = setupContracts(s, cap) * 2;
   return [
     s.name,
     s.trigger,
     px(s.entry),
-    px(s.stop) + " (" + usd(-risk * DOLLARS_PER_POINT) + ")",
-    px(s.t1) + " (" + usd(rewardPts(s, s.t1) * DOLLARS_PER_POINT) + ", " + rText(s, s.t1) + ")",
-    px(s.t2) + " (" + usd(rewardPts(s, s.t2) * DOLLARS_PER_POINT) + ", " + rText(s, s.t2) + ")",
+    px(s.stop) + " (" + usd(-risk * pp) + ", " + setupSizeText(s, cap) + ")",
+    px(s.t1) + " (" + usd(rewardPts(s, s.t1) * pp) + ", " + rText(s, s.t1) + ")",
+    px(s.t2) + " (" + usd(rewardPts(s, s.t2) * pp) + ", " + rText(s, s.t2) + ")",
   ];
 }
 
@@ -175,12 +180,13 @@ function PriceCell({ label, value, sub, color }: { label: string; value: number;
 }
 
 function EvalPanel({ journal }: { journal: JournalEntry[] }) {
-  const { days, closed, total, bal, floor, buffer, consistency } = evalStats(journal);
+  const { days, closed, total, bal, floor, buffer } = evalStats(journal);
+  const cap = currentRiskCap(total);
   const empty = closed.length === 0;
   return (
     <div className="panel flex flex-wrap gap-x-7 gap-y-4 p-4">
       <div className="w-full">
-        <span className="tile-label">Tradeify $50k evaluation{empty ? " · no journal trades yet" : ""}</span>
+        <span className="tile-label">Tradeify Miami $25K evaluation{empty ? " · no journal trades yet" : ""}</span>
       </div>
       <div className="flex min-w-[200px] flex-1 flex-col gap-1.5">
         <span className="tile-label">Profit target</span>
@@ -188,37 +194,33 @@ function EvalPanel({ journal }: { journal: JournalEntry[] }) {
           {money0(Math.max(total, 0))} / {money0(EVAL_TARGET)}
         </span>
         <Meter pct={(Math.max(total, 0) / EVAL_TARGET) * 100} color="var(--green)" />
-        <span className="text-sm text-muted">{Math.round((Math.max(total, 0) / EVAL_TARGET) * 100)}% of the way there</span>
+        <span className="text-sm text-muted">{Math.round((Math.max(total, 0) / EVAL_TARGET) * 100)}% of the way there · pass at {money0(EVAL_START + EVAL_TARGET)}</span>
       </div>
       <div className="flex min-w-[200px] flex-1 flex-col gap-1.5">
-        <span className="tile-label">Drawdown buffer</span>
-        <span className={`mono text-xl font-bold ${buffer < 500 ? "text-down" : ""}`}>
-          {money0(buffer)} of {money0(EVAL_DD)}
+        <span className="tile-label">Buffer above static floor</span>
+        <span className={`mono text-xl font-bold ${buffer < 400 ? "text-down" : ""}`}>
+          {money0(buffer)}
         </span>
-        <Meter pct={(buffer / EVAL_DD) * 100} color={buffer < 500 ? "var(--red)" : "var(--green)"} />
+        <Meter pct={(buffer / EVAL_DD) * 100} color={buffer < 400 ? "var(--red)" : "var(--green)"} />
         <span className="text-sm text-muted">
-          Balance {money0(bal)} · trailing floor {money0(floor)} (end of day)
+          Balance {money0(bal)} · static floor {money0(floor)} (never moves up)
         </span>
       </div>
       <div className="flex min-w-[200px] flex-1 flex-col gap-1.5">
-        <span className="tile-label">Consistency (40%)</span>
-        <span className={`mono text-xl font-bold ${consistency !== null && consistency > EVAL_CONSISTENCY ? "text-warn" : ""}`}>
-          {consistency === null ? "–" : Math.round(consistency * 100) + "%"}
-        </span>
-        <Meter
-          pct={consistency === null ? 0 : consistency * 100}
-          color={consistency !== null && consistency > EVAL_CONSISTENCY ? "var(--amber)" : "var(--blue)"}
-          marker={40}
-        />
+        <span className="tile-label">Risk per trade</span>
+        <span className="mono text-xl font-bold">about {money0(cap)}</span>
+        <Meter pct={(Math.max(total, 0) / EVAL_STEP_UP) * 100} color="var(--blue)" />
         <span className="text-sm text-muted">
-          Best day ÷ total profit · marker at 40% · no day over {money0(EVAL_DAY_CAP)}
+          {total >= EVAL_STEP_UP
+            ? "Up at least " + money0(EVAL_STEP_UP) + " · never over $250"
+            : money0(Math.max(total, 0)) + " / " + money0(EVAL_STEP_UP) + " profit, then about $200 · never over $250"}
         </span>
       </div>
       <div className="flex min-w-[200px] flex-1 flex-col gap-1.5">
         <span className="tile-label">Days traded</span>
         <span className="mono text-xl font-bold">{days.length}</span>
         <span className="text-sm text-muted">
-          {closed.length} {closed.length === 1 ? "closed trade" : "closed trades"}
+          {closed.length} {closed.length === 1 ? "closed trade" : "closed trades"} · no minimum · eval cost {money0(EVAL_COST)}
         </span>
       </div>
     </div>
@@ -317,6 +319,8 @@ export function Desk({
   const state = aPlusState(day, log);
   const stateTone = state === "won" ? "up" : state === "lost" || state === "dead" ? "down" : state === "triggered" ? "entry" : "muted";
   const risk = riskPts(a);
+  const riskCap = currentRiskCap(evalStats(journal).total);
+  const sizedPerPoint = setupContracts(a, riskCap) * 2;
   const call = bestCallLine(day);
   const next = nextKeyTime(day);
   const lk = leanKind(day);
@@ -431,23 +435,23 @@ export function Desk({
               <PriceCell
                 label={tag + " A+ stop"}
                 value={a.stop}
-                sub={ptsText(risk) + " · " + usd(-risk * DOLLARS_PER_POINT)}
+                sub={ptsText(risk) + " · " + usd(-risk * sizedPerPoint)}
                 color="var(--red)"
               />
               <PriceCell
                 label={tag + " A+ T1"}
                 value={a.t1}
-                sub={usd(rewardPts(a, a.t1) * DOLLARS_PER_POINT) + " · " + rText(a, a.t1)}
+                sub={usd(rewardPts(a, a.t1) * sizedPerPoint) + " · " + rText(a, a.t1)}
                 color="var(--green)"
               />
               <PriceCell
                 label={tag + " A+ T2"}
                 value={a.t2}
-                sub={usd(rewardPts(a, a.t2) * DOLLARS_PER_POINT) + " · " + rText(a, a.t2)}
+                sub={usd(rewardPts(a, a.t2) * sizedPerPoint) + " · " + rText(a, a.t2)}
                 color="var(--green)"
               />
             </div>
-            <div className="text-sm text-faint">2 MNQ, $4 per point</div>
+            <div className="text-sm text-faint">{setupSizeText(a, riskCap)}, ${sizedPerPoint} per point · current risk cap about ${riskCap}</div>
           </div>
 
           <div className="flex flex-col gap-2.5">
@@ -664,7 +668,7 @@ export function Desk({
       </Section>
 
       <Section id="game-plan" heading="Today's game plan" collapsible defaultOpen>
-        <DataTable columns={[a.name, "NQ", "Points, $ on 2 MNQ, R"]} rows={setupRows(a)} align={["start", "end", "start"]} />
+        <DataTable columns={[a.name, "NQ", "Points, $ on " + setupContracts(a, riskCap) + " MNQ, R"]} rows={setupRows(a, riskCap)} align={["start", "end", "start"]} />
         <p>{a.trigger}</p>
         {a.note ? <p>{a.note}</p> : null}
         <p>Why this setup: {day.aPlusWhy}</p>
@@ -672,14 +676,14 @@ export function Desk({
         {day.aPlusOutcome ? <p>Outcome: {day.aPlusOutcome}</p> : null}
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {allSetups(day).map((s, i) => (
-            <RRBar key={i} s={s} />
+            <RRBar key={i} s={s} cap={riskCap} />
           ))}
         </div>
         {day.others.length ? (
           <DataTable
             columns={["Setup", "Trigger", "Entry", "Stop", "T1", "T2"]}
             align={["start", "start", "end", "end", "end", "end"]}
-            rows={day.others.map((s) => [compactSetup(s)[0] + (s.note ? " · " + s.note : ""), ...compactSetup(s).slice(1)])}
+            rows={day.others.map((s) => [compactSetup(s, riskCap)[0] + (s.note ? " · " + s.note : ""), ...compactSetup(s, riskCap).slice(1)])}
           />
         ) : null}
         {day.noTradeZone ? <p>{day.noTradeZone}</p> : null}
@@ -692,7 +696,7 @@ export function Desk({
         {day.keyTimes.length ? (
           <DataTable columns={["Time", "Event"]} rows={day.keyTimes.map((k) => [k.time, k.event])} />
         ) : null}
-        <p className="text-sm text-muted">Dollar figures are for 2 MNQ at $4 per point.</p>
+        <p className="text-sm text-muted">{"Dollar figures for planned setups use 2 MNQ ($4 per point), or 1 MNQ ($2 per point) when 2 MNQ would exceed the current risk cap of about $" + riskCap + ". Fees are about $1.82 per MNQ round trip and are not included."}</p>
       </Section>
 
       <Section
@@ -828,7 +832,7 @@ export function Desk({
               <DataTable
                 columns={["Setup", "Trigger", "Entry", "Stop", "T1", "T2"]}
                 align={["start", "start", "end", "end", "end", "end"]}
-                rows={[[compactSetup(po.betterSetup)[0] + (po.betterSetup.note ? " · " + po.betterSetup.note : ""), ...compactSetup(po.betterSetup).slice(1)]]}
+                rows={[[compactSetup(po.betterSetup, riskCap)[0] + (po.betterSetup.note ? " · " + po.betterSetup.note : ""), ...compactSetup(po.betterSetup, riskCap).slice(1)]]}
               />
             </>
           ) : null}

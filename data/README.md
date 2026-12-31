@@ -7,6 +7,10 @@ Do not put secrets in these files. Never invent placeholder numbers: leave optio
 Dollar values, points, R multiples, and QQQ equivalents are computed in the app. Enter NQ prices only.
 
 - 2 MNQ = $4 per point
+- Current account: Tradeify Miami $25K evaluation (bought Dec 31, 2026, cost $297). Starting balance $25,000; profit target $1,500 (pass at $26,500); max drawdown $1,000 static (fail at $24,000; floor never moves up). No daily loss limit, no consistency rule, no minimum trading days. Max 20 micros; no minis.
+- Platform: Tradovate, traded from TradingView (free Tradovate add-on). Fees about $1.82 per MNQ round trip ($3.64 on 2 MNQ).
+- Planned setups use 2 MNQ unless that would exceed the current risk cap: about $150 per trade until the eval is $500 up, then about $200, never over $250. If 2 MNQ would exceed the cap, use 1 MNQ.
+- The eval panel is derived from closed journal trades dated on or after 2026-12-31. Rule values live in `src/lib/format.ts`; displayed rules live in `src/lib/constants.ts`.
 - MNQ = $2 per point, NQ = $20 per point, times `contracts`
 - QQQ ≈ NQ ÷ 41.4
 

@@ -1,6 +1,7 @@
 import {
   DOLLARS_PER_POINT,
-  EVAL_DD,
+  EVAL_FLOOR,
+  EVAL_SINCE,
   EVAL_START,
   firstSentence,
   logDate,
@@ -115,20 +116,15 @@ export function journalDays(journal: JournalEntry[]): DayPnl[] {
 }
 
 export function evalStats(journal: JournalEntry[]) {
-  const days = journalDays(journal);
-  const closed = journal.filter((j) => j.exit !== null);
+  const current = journal.filter((j) => j.date >= EVAL_SINCE);
+  const days = journalDays(current);
+  const closed = current.filter((j) => j.exit !== null);
   const total = days.reduce((s, d) => s + d.pnl, 0);
-  let bal = EVAL_START;
-  let peak = EVAL_START;
-  days.forEach((d) => {
-    bal += d.pnl;
-    peak = Math.max(peak, bal);
-  });
-  const floor = peak - EVAL_DD;
+  // Static drawdown: the floor stays at $24,000.
+  const bal = EVAL_START + total;
+  const floor = EVAL_FLOOR;
   const buffer = bal - floor;
-  const best = days.length ? Math.max(...days.map((d) => d.pnl)) : 0;
-  const consistency = total > 0 && best > 0 ? best / total : null;
-  return { days, closed, total, bal, peak, floor, buffer, best, consistency };
+  return { days, closed, total, bal, floor, buffer };
 }
 
 export type LadderMark = {

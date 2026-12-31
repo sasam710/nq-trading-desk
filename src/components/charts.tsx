@@ -1,4 +1,4 @@
-import { money0, px, rText, usd } from "@/lib/format";
+import { money0, px, rText, setupContracts, setupSizeText, usd } from "@/lib/format";
 import { noTradeBounds } from "@/lib/derive";
 import type { Day, JournalEntry, Setup } from "@/lib/schema";
 import type { LadderMark, LeanKind, LineTone, SnapLine } from "@/lib/derive";
@@ -370,7 +370,7 @@ export function PnlCalendar({ days }: { days: DayPnl[] }) {
   );
 }
 
-export function RRBar({ s }: { s: Setup }) {
+export function RRBar({ s, cap = 150 }: { s: Setup; cap?: number }) {
   const risk = Math.abs(s.entry - s.stop);
   const r1 = Math.abs(s.t1 - s.entry);
   const r2 = Math.abs(s.t2 - s.entry);
@@ -380,7 +380,7 @@ export function RRBar({ s }: { s: Setup }) {
     <div className="flex min-w-[220px] flex-1 flex-col gap-1.5">
       <div className="flex flex-wrap justify-between gap-2">
         <span className={`font-bold ${sideColor}`}>{s.name}</span>
-        <span className="text-sm text-muted">Risk {usd(-risk * 4)}</span>
+        <span className="text-sm text-muted">Risk {usd(-risk * setupContracts(s, cap) * 2)} on {setupSizeText(s, cap)}</span>
       </div>
       <div className="flex h-4 w-full overflow-hidden rounded-full bg-soft">
         <div style={{ width: (risk / total) * 100 + "%", background: "var(--red)" }} />

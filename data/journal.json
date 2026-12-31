@@ -37,18 +37,18 @@
     "id": "2026-12-31-3",
     "date": "2026-12-31",
     "setupType": "other",
-    "setupName": "Practice session (20 scalps)",
+    "setupName": "Practice session (30 scalps)",
     "side": "mixed",
-    "contracts": 41,
+    "contracts": 53,
     "instrument": "MNQ",
     "entryTime": "1:09 PM",
     "entry": null,
     "stop": null,
     "target": null,
-    "exitTime": "2:36 PM",
+    "exitTime": "3:42 PM",
     "exit": null,
-    "notes": "Aggregate of 20 MNQH7 round trips from 1:09 to 2:36 PM CT: 14 wins, 5 losses, 1 scratch; +$70 gross. 41 contracts bought and sold in total (shown as the contract count), up to 4 MNQ at once. All market orders, with no stop or target attached. Tradovate equity at 2:45 PM CT was $25,080.08, so this entry records +$80.08 net from the account. The CSV gives +$70 gross and doesn't reconcile to that equity change; the CSV may be incomplete. Fees (~$75 on 41 contracts) roughly equalled the gross; the two biggest losses, −$86.50 at 13:30 and −$120.50 at 13:38 on 4 MNQ, had no stop; all trades came after the 12:30 cutoff; an NQ mini order was rejected because Miami is micros only.",
+    "notes": "Aggregate of 30 MNQH7 round trips from 1:09 to 3:42 PM CT, about +$68 gross, on 53 contracts in total (shown as the contract count). Recorded as +$73.90 net from Tradovate equity of $25,073.90. 7 round trips after the 2:45 flat rule, last at 3:42 PM CT; account equity $25,073.90 is the source of truth (exports exclude the ~1 AM test trades). First export, 1:09–2:36 PM CT: 20 round trips, 14 wins, 5 losses, 1 scratch; +$70 gross; 41 contracts, up to 4 MNQ at once. All market orders, with no stop or target attached. Tradovate equity at 2:45 PM CT was $25,080.08. Fees (~$75 on 41 contracts) roughly equalled the gross; the two biggest losses, −$86.50 at 13:30 and −$120.50 at 13:38 on 4 MNQ, had no stop; all trades came after the 12:30 cutoff; an NQ mini order was rejected because Miami is micros only.",
     "planRating": null,
-    "pnlOverride": 80.08
+    "pnlOverride": 73.9
   }
 ]

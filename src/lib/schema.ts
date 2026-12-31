@@ -50,7 +50,53 @@ export const postOpenSchema = z.object({
   bestCall: z.string(),
 });
 
+export const snapshotSetupSchema = z.object({
+  name: z.string(),
+  side: sideSchema,
+  trigger: z.string(),
+  entry: z.number(),
+  stop: z.number(),
+  t1: z.number(),
+  t2: z.number(),
+  status: z.string(),
+  contracts: z.number().positive(),
+  note: z.string().optional(),
+});
+
+export const daySnapshotSchema = z.object({
+  asOf: z.string(),
+  statusLine: z.string(),
+  bias: z.string(),
+  lean: z.string(),
+  setups: z.array(snapshotSetupSchema),
+  earlierOutcomes: z.array(z.object({
+    name: z.string(),
+    status: z.string(),
+    outcome: z.string(),
+  })),
+  levels: z.array(z.object({
+    price: z.number(),
+    high: z.number().optional(),
+    label: z.string(),
+    kind: z.enum(["resistance", "support", "pivot"]),
+  })),
+  bestCall: z.string(),
+  chart: z.object({
+    src: z.string(),
+    alt: z.string(),
+    caption: z.string(),
+  }),
+});
+
+export type SnapshotSetup = z.infer<typeof snapshotSetupSchema>;
+
 export const daySchema = z.object({
+  snapshots: z.object({
+    morning: daySnapshotSchema.nullish(),
+    postOpen: daySnapshotSchema.nullish(),
+    midday: daySnapshotSchema.nullish(),
+    wrap: daySnapshotSchema.nullish(),
+  }).optional(),
   date: z.string(),
   updatedAt: z.string(),
   status: z.enum(["pre-open", "post-open", "end-of-day"]),

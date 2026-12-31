@@ -286,5 +286,417 @@
     "src": "/charts/nq-2026-12-31.png",
     "alt": "TradingView MNQ1! 5-minute chart for Dec 31, 2026 at the close, showing the trend day down from the 27,788 open-bar high to the 27,266.25 low at 11:40 and the afternoon bounce to 27,490.75, with the 12/31 lines.",
     "caption": "MNQ1! chart, Dec 31, 2026 end of day (taken about 3:30 PM CT), with the 12/31 lines. Chart times are CT."
+  },
+  "snapshots": {
+    "morning": {
+      "asOf": "7:30 AM CT",
+      "statusLine": "Pre-open briefing: MNQ is gapping below yesterday's low into the Dec 22–23 lows on the last trading day of 2026.",
+      "bias": "Bearish into the open: lower highs on every timeframe from the 4-hour down, price under all the EMAs, and on track to open below yesterday's range.",
+      "lean": "Leaning trend (down), pending the open. Opening below the range favors one direction, so avoid fading the move.",
+      "setups": [
+        {
+          "name": "A+ short: failed retest of yesterday's low",
+          "side": "short",
+          "trigger": "After 8:45 AM CT, price bounces into 27,620–27,650 (yesterday's low and the 15-minute EMAs), then a 5-minute candle rejects and closes back under 27,620.",
+          "entry": 27620,
+          "stop": 27657,
+          "t1": 27583,
+          "t2": 27546,
+          "status": "pending",
+          "contracts": 2
+        },
+        {
+          "name": "B long: reclaim of yesterday's low",
+          "side": "long",
+          "trigger": "The 27,578–27,585 support holds, then a 15-minute candle closes above 27,632 and a retest holds",
+          "entry": 27640,
+          "stop": 27603,
+          "t1": 27677,
+          "t2": 27714,
+          "status": "pending",
+          "contracts": 2
+        },
+        {
+          "name": "C short: breakdown",
+          "side": "short",
+          "trigger": "A 15-minute close below 27,575, then a retest that fails",
+          "entry": 27570,
+          "stop": 27607,
+          "t1": 27533,
+          "t2": 27496,
+          "status": "pending",
+          "contracts": 2
+        }
+      ],
+      "earlierOutcomes": [],
+      "levels": [
+        {
+          "price": 28150.5,
+          "label": "Prior day high (regular session)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27884,
+          "label": "Overnight high",
+          "kind": "resistance"
+        },
+        {
+          "price": 27799.75,
+          "label": "Prior day close (3:00 PM CT)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27748.25,
+          "label": "4 AM high / overnight VWAP",
+          "kind": "resistance",
+          "high": 27755
+        },
+        {
+          "price": 27630.5,
+          "label": "Prior day low (regular session)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27577.75,
+          "label": "Overnight low / Dec 22–23 lows",
+          "kind": "support",
+          "high": 27585.25
+        },
+        {
+          "price": 27500,
+          "label": "Round number",
+          "kind": "support"
+        },
+        {
+          "price": 27370.75,
+          "label": "Dec 18 low",
+          "kind": "support"
+        }
+      ],
+      "bestCall": "Wait for the open. The A+ short only works if price bounces into 27,620–27,650 and fails. If price dumps straight through 27,575, wait for the C retest instead. If neither triggers cleanly, don't trade.",
+      "chart": {
+        "src": "/charts/nq-2026-12-31-0700.png",
+        "alt": "TradingView MNQ1! chart for Dec 31, 2026, pre-open, with the 12/31 lines: A+ short entry 27,620, stop 27,657, T1 27,583, T2 27,546, overnight high and low, prior day high, low and close, the 4 AM high, and the Dec 18 low.",
+        "caption": "MNQ1! chart, Dec 31, 2026 pre-open, with the 12/31 lines. Chart times are CT."
+      }
+    },
+    "postOpen": {
+      "asOf": "9:50 AM CT",
+      "statusLine": "Post-open: trend day down so far. The A+ short triggered at 8:45 but was stopped by the 8:55 squeeze; price has since broken the IB low.",
+      "bias": "Bearish: opened inside yesterday's range, broke its low, a big red first 15-minute candle, below VWAP, and the IB low has broken.",
+      "lean": "Trend day down. Trade with the IB-low break (sell failed bounces) and don't fade back toward VWAP or the IB high. A filter, not a trade signal.",
+      "setups": [
+        {
+          "name": "Post-open short: failed retest of the IB low",
+          "side": "short",
+          "trigger": "Price bounces into 27,520–27,535 (the broken IB low) and a 5-minute candle closes back under 27,525.",
+          "entry": 27525,
+          "stop": 27562,
+          "t1": 27488,
+          "t2": 27451,
+          "status": "conditional",
+          "contracts": 2,
+          "note": "Only if you didn't take the A+. The rule is one trade a day, and stop after one full loss."
+        }
+      ],
+      "earlierOutcomes": [
+        {
+          "name": "A+ short: failed retest of yesterday's low (27,620)",
+          "status": "stopped",
+          "outcome": "Triggered, then stopped. The 8:45 5-minute candle bounced to 27,651.25 and closed at 27,605.50 (under 27,620). The 8:55 candle squeezed to 27,711.75 through the 27,657 stop: about −$148 on 2 MNQ (plus about $3.64 fees) if filled at 27,620. Price then fell through both targets by 9:25."
+        },
+        {
+          "name": "C short: breakdown (27,570)",
+          "status": "won",
+          "outcome": "The C breakdown short (sell 27,570 on a failed retest) would have just filled on the 9:30 candle (high 27,571.50) and has since reached T2 27,496 (about +$296): approximate, the fill margin was only 1.5 pts."
+        }
+      ],
+      "levels": [
+        {
+          "price": 28150.5,
+          "label": "Prior day high (regular session)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27884,
+          "label": "Overnight high",
+          "kind": "resistance"
+        },
+        {
+          "price": 27799.75,
+          "label": "Prior day close (3:00 PM CT)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27788,
+          "label": "IB high / session high",
+          "kind": "resistance"
+        },
+        {
+          "price": 27748.25,
+          "label": "4 AM high / overnight VWAP",
+          "kind": "resistance",
+          "high": 27755
+        },
+        {
+          "price": 27630.5,
+          "label": "Prior day low (regular session)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27577.75,
+          "label": "Overnight low / Dec 22–23 lows",
+          "kind": "resistance",
+          "high": 27585.25
+        },
+        {
+          "price": 27530.75,
+          "label": "IB low (broken)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27500,
+          "label": "Round number",
+          "kind": "resistance"
+        },
+        {
+          "price": 27448.75,
+          "label": "Session low (9:45)",
+          "kind": "support"
+        },
+        {
+          "price": 27370.75,
+          "label": "Dec 18 low",
+          "kind": "support"
+        }
+      ],
+      "bestCall": "If you took the A+, that was today's one full loss, so stop for the day. If you didn't, the only trade is a short on a failed retest of the IB low (27,525 entry). Don't buy the dip and don't chase the lows.",
+      "chart": {
+        "src": "/charts/nq-2026-12-31-0930.png",
+        "alt": "TradingView MNQ1! 5-minute chart for Dec 31, 2026 post-open, with the 12/31 IB high 27,788 and IB low 27,530.75, the post-open short entry 27,525, stop 27,562, T1 27,488 and T2 27,451, and the key levels.",
+        "caption": "MNQ1! chart, Dec 31, 2026 at about 9:50 AM CT, post-open, with the 12/31 lines. Chart times are CT."
+      }
+    },
+    "midday": {
+      "asOf": "11:22 AM CT",
+      "statusLine": "11:00 midday check: trend day down holds. Session low 27,338.75 at 10:55; price has chopped 27,339–27,404 around the Dec 18 low since 10:25. The post-open IB-low short never got its bounce (dead).",
+      "bias": "Bearish: trend day down. Price never got back above the broken IB low (27,530.75), it's about 270 pts under VWAP (~27,619), and it has broken the Dec 18 low.",
+      "lean": "Still a trend day down at 11:00 (one IB side broken, lower lows, far below VWAP), though price has paused in a 27,339–27,404 range since 10:25. Sell failed bounces only; don't fade toward VWAP. A filter, not a trade signal.",
+      "setups": [
+        {
+          "name": "Midday short: failed retest of 27,448.75",
+          "side": "short",
+          "trigger": "Before 12:30 PM CT, price bounces into 27,435–27,450 (the 9:40 low that broke at 10:00) and a 5-minute candle closes back under 27,440.",
+          "entry": 27440,
+          "stop": 27477,
+          "t1": 27403,
+          "t2": 27366,
+          "status": "conditional",
+          "contracts": 2,
+          "note": "Only if you didn't take the A+ (one trade a day; stop after one full loss). No entries after 12:30 PM CT."
+        }
+      ],
+      "earlierOutcomes": [
+        {
+          "name": "A+ short: failed retest of yesterday's low (27,620)",
+          "status": "stopped",
+          "outcome": "Triggered, then stopped. The 8:45 5-minute candle bounced to 27,651.25 and closed at 27,605.50 (under 27,620). The 8:55 candle squeezed to 27,711.75 through the 27,657 stop: about −$148 on 2 MNQ (plus about $3.64 fees) if filled at 27,620. Price then fell through both targets by 9:25."
+        },
+        {
+          "name": "Post-open short: failed retest of the IB low (27,525)",
+          "status": "dead",
+          "outcome": "The post-open IB-low short (sell 27,525) is dead: after the 9:30 close at 27,506.25, price never bounced back into 27,520–27,535 (highest later high 27,516 at 9:35)."
+        },
+        {
+          "name": "C short: breakdown (27,570)",
+          "status": "won",
+          "outcome": "The C breakdown short (sell 27,570) reached T2 27,496 on the 9:35 candle (about +$296): approximate, the fill margin was only 1.5 pts."
+        }
+      ],
+      "levels": [
+        {
+          "price": 28150.5,
+          "label": "Prior day high (regular session)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27884,
+          "label": "Overnight high",
+          "kind": "resistance"
+        },
+        {
+          "price": 27799.75,
+          "label": "Prior day close (3:00 PM CT)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27788,
+          "label": "IB high / session high",
+          "kind": "resistance"
+        },
+        {
+          "price": 27748.25,
+          "label": "4 AM high / overnight VWAP",
+          "kind": "resistance",
+          "high": 27755
+        },
+        {
+          "price": 27630.5,
+          "label": "Prior day low (regular session)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27577.75,
+          "label": "Overnight low / Dec 22–23 lows",
+          "kind": "resistance",
+          "high": 27585.25
+        },
+        {
+          "price": 27530.75,
+          "label": "IB low (broken)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27500,
+          "label": "Round number",
+          "kind": "resistance"
+        },
+        {
+          "price": 27448.75,
+          "label": "9:40 low (broken 10:00)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27404.25,
+          "label": "11:00 high (range top)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27370.75,
+          "label": "Dec 18 low (broken 10:25)",
+          "kind": "pivot"
+        },
+        {
+          "price": 27338.75,
+          "label": "Session low (10:55)",
+          "kind": "support"
+        }
+      ],
+      "bestCall": "Took the A+? You're done for today. If not, the only trade left is a short on a failed bounce into 27,435–27,450 (entry 27,440, stop 27,477) before 12:30 PM CT. If price stays pinned near the lows, no trade is the best call; don't sell the lows.",
+      "chart": {
+        "src": "/charts/nq-2026-12-31-1100.png",
+        "alt": "TradingView MNQ1! 5-minute chart for Dec 31, 2026 at the 11:00 midday check, with the 12/31 IB high 27,788 and IB low 27,530.75, the midday short entry 27,440, stop 27,477, T1 27,403 and T2 27,366, and the key levels.",
+        "caption": "MNQ1! chart, Dec 31, 2026 at about 11:20 AM CT (midday check), with the 12/31 lines. Chart times are CT."
+      }
+    },
+    "wrap": {
+      "asOf": "3:35 PM CT",
+      "statusLine": "End-of-day wrap-up: trend day down, as the checklist called. Open 27,735.50, high 27,788 (8:30), low 27,266.25 (11:40), close 27,490.75 (−309 pts vs 27,799.75). A+ short stopped (−$148); C breakdown short hit T2 (+$296, approximate); the other setups never filled.",
+      "bias": "Bearish: trend day down. Price never got back above the broken IB low (27,530.75), it's about 270 pts under VWAP (~27,619), and it has broken the Dec 18 low.",
+      "lean": "Still a trend day down at 11:00 (one IB side broken, lower lows, far below VWAP), though price has paused in a 27,339–27,404 range since 10:25. Sell failed bounces only; don't fade toward VWAP. A filter, not a trade signal.",
+      "setups": [],
+      "earlierOutcomes": [
+        {
+          "name": "A+ short (failed retest of PD low) (27,620)",
+          "status": "stopped",
+          "outcome": "Triggered on the 8:45 AM CT 5-min close at 27,605.50; the 8:55 squeeze to 27,711.75 hit the stop (−$148 on 2 MNQ). Price then fell through both targets by 9:25."
+        },
+        {
+          "name": "B long (reclaim) (27,640)",
+          "status": "no fill",
+          "outcome": "Only set up pre-open (15-min close above 27,632 at 7:45, before the 8:45 entry window); the retest low was 27,643.25, so a 27,640 limit never filled. 27,578 broke at 8:45 (low 27,559.25), voiding it."
+        },
+        {
+          "name": "C short (breakdown, failed retest) (27,570)",
+          "status": "won",
+          "outcome": "15-min close below 27,575 at 9:30 (27,559.75); the 9:30 bar wicked to 27,571.50 (filled by only 1.5 pts) and the 9:35 bar hit T1 27,533 and T2 27,496 (+$296 on 2 MNQ, approximate)."
+        },
+        {
+          "name": "IB-low short (post-open) (27,525)",
+          "status": "no fill",
+          "outcome": "No bounce into 27,520–27,535 after the 9:30 IB-low break; the highest later high before the 12:30 cutoff was 27,516 at 9:35."
+        },
+        {
+          "name": "Midday short (failed retest of 27,448.75) (27,440)",
+          "status": "no fill",
+          "outcome": "No bounce into 27,435–27,450 before 12:30 PM CT (highest 27,407.50 on the 12:30 bar); price first reached 27,435 at 1:50, after the cutoff."
+        }
+      ],
+      "levels": [
+        {
+          "price": 28150.5,
+          "label": "Prior day high (regular session)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27884,
+          "label": "Overnight high",
+          "kind": "resistance"
+        },
+        {
+          "price": 27799.75,
+          "label": "Prior day close (3:00 PM CT)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27788,
+          "label": "IB high / session high",
+          "kind": "resistance"
+        },
+        {
+          "price": 27748.25,
+          "label": "4 AM high / overnight VWAP",
+          "kind": "resistance",
+          "high": 27755
+        },
+        {
+          "price": 27630.5,
+          "label": "Prior day low (regular session)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27577.75,
+          "label": "Overnight low / Dec 22–23 lows",
+          "kind": "resistance",
+          "high": 27585.25
+        },
+        {
+          "price": 27530.75,
+          "label": "IB low (broken)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27500,
+          "label": "Round number",
+          "kind": "resistance"
+        },
+        {
+          "price": 27448.75,
+          "label": "9:40 low (broken 10:00)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27404.25,
+          "label": "11:00 high (range top)",
+          "kind": "resistance"
+        },
+        {
+          "price": 27370.75,
+          "label": "Dec 18 low (broken 10:25)",
+          "kind": "pivot"
+        },
+        {
+          "price": 27338.75,
+          "label": "Session low (10:55)",
+          "kind": "support"
+        }
+      ],
+      "bestCall": "Review: the best trade of the day was the patient one. Wait for the trend checklist (red 203-pt first candle, IB low break at 9:30), then sell the first failed retest (C short at 27,570, +2R). In the first 30 minutes after a big opening candle, a 37-pt stop is noise.",
+      "chart": {
+        "src": "/charts/nq-2026-12-31-1515.png",
+        "alt": "TradingView MNQ1! 5-minute chart for Dec 31, 2026 at the close, showing the trend day down from the 27,788 open-bar high to the 27,266.25 low at 11:40 and the afternoon bounce to 27,490.75, with the 12/31 lines.",
+        "caption": "MNQ1! chart, Dec 31, 2026 end of day (taken about 3:30 PM CT), with the 12/31 lines. Chart times are CT."
+      }
+    }
   }
 }

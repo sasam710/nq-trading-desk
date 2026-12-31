@@ -247,6 +247,54 @@ Points, dollars, and R are computed from these fields unless `pnlOverride` is se
 
 The "At a glance" top card shows the morning A+ before the open. After the open it shows `postOpen.betterSetup` when set. If that is `null` and the morning A+ is finished, it shows no live setup and the best call. At end of day it lists each setup's outcome, using `log.json` where available.
 
+## Update snapshots (`day.json` `snapshots`)
+
+```text
+SNAPSHOT TABS (optional DAY.snapshots)
+Each update stores a frozen snapshot. The tabs are morning, postOpen, midday
+and wrap, in that order. Omit a key (or set it to null) until that update has
+run; that tab is disabled. The newest available tab opens by default.
+Never update an earlier snapshot with later outcomes.
+
+snapshots: { morning?, postOpen?, midday?, wrap? }
+Each snapshot:
+  asOf             string   time of this update, CT, e.g. "11:22 AM CT"
+  statusLine       string   this update's status line
+  bias             string   bias at this update
+  lean             string   trend-or-chop lean at this update; "" hides it
+  setups           array    setups given or highlighted by this update; [] if none
+    { name: string, side: "long" | "short", trigger: string,
+      entry: number, stop: number, t1: number, t2: number,
+      status: string,       status at this update, e.g. "pending", "conditional"
+      contracts: number,    MNQ count planned at this update (1 or 2 normally)
+      note?: string }       optional condition or note
+  earlierOutcomes  array    earlier setups as known at this update; [] in morning
+    { name: string, status: string, outcome: string }
+  levels           array    key levels highlighted by this update
+    { price: number, high?: number, label: string,
+      kind: "resistance" | "support" | "pivot" }
+  bestCall         string   this update's best call, or the wrap-up review
+  chart            object   this update's own chart
+    Page:    { asset: string, alt: string, caption: string }
+    website: { src: string, alt: string, caption: string }
+    Set asset/src to "" if there is no matching chart for this update.
+
+Per run (keep updating the existing DAY fields as before):
+  7:00   Write a new DAY whose snapshots contain only morning; remove postOpen,
+         midday and wrap (or set them to null). Page asset: nq-0700.png.
+         Website: public/charts/nq-YYYY-MM-DD-0700.png.
+  9:30   Keep today's snapshots, add postOpen. Page asset: nq-0930.png.
+         Website: public/charts/nq-YYYY-MM-DD-0930.png.
+  11:00  Keep today's snapshots, add midday. Page asset: nq-1100.png.
+         Website: public/charts/nq-YYYY-MM-DD-1100.png.
+  3:15   Keep today's snapshots, add wrap. Page asset: nq-1515.png.
+         Website: public/charts/nq-YYYY-MM-DD-1515.png.
+  Every run also overwrites the existing Page asset nq-today.png and website
+  public/charts/nq-YYYY-MM-DD.png for the current DAY.chart.
+  Website day.json uses the public path, e.g. /charts/nq-YYYY-MM-DD-0700.png.
+  On market holidays, write nothing, as before.
+```
+
 ## `data/archive/YYYY-MM-DD.json`
 
 Optional. Same schema as `day.json`. The `/archive` page lists every matching file and renders it. Chart images still live in `public/charts/` and are referenced by `chart.src`.

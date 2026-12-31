@@ -1,3 +1,4 @@
+import { UpdateTabs } from "@/components/update-tabs";
 import Image from "next/image";
 import {
   BiasArrow,
@@ -196,7 +197,7 @@ function EvalPanel({ journal }: { journal: JournalEntry[] }) {
       <div className="w-full">
         <span className="tile-label">Tradeify Miami $25K evaluation{empty ? " · no journal trades yet" : ""}</span>
         <div className="text-sm text-muted">Dec 31 platform tests: later test trades gave back the initial gains, leaving the account at about $25,000. Those initial test gains are excluded from this panel.</div>
-        <div className="text-sm text-muted">The Dec 31 afternoon practice session is recorded at net account P&L (+$80.08). Price-based journal entries do not deduct fees.</div>
+        <div className="text-sm text-muted">The Dec 31 afternoon practice session is recorded at net account P&L (+$73.90). Price-based journal entries do not deduct fees.</div>
       </div>
       <div className="flex min-w-[200px] flex-1 flex-col gap-1.5">
         <span className="tile-label">Profit target</span>
@@ -410,6 +411,7 @@ export function Desk({
 
   return (
     <div className="space-y-5">
+      <UpdateTabs day={day} />
       <Section id="glance" heading="At a glance">
         <div className="grid gap-4 lg:grid-cols-3">
           <div className="flex flex-col gap-2.5">

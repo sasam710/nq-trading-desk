@@ -58,5 +58,29 @@
     "result": "Didn't trigger. Closest retest was 27,961.75 at 9:55 AM CT; the 9:50 bar briefly spiked to 27,989.",
     "lean": "Trend day down",
     "actual": "Trend day down to 27,717.50 by 1:00 PM CT"
+  },
+  {
+    "date": "Dec 30",
+    "setup": "B long (breakout)",
+    "side": "long",
+    "entry": 28220,
+    "stop": 28160,
+    "outcome": "no fill",
+    "exit": null,
+    "result": "Didn't trigger; the session high was 28,150.50, below the 28,212 breakout level.",
+    "lean": "Trend day down",
+    "actual": "Trend day down to 27,717.50 by 1:00 PM CT"
+  },
+  {
+    "date": "Dec 30",
+    "setup": "C short (rejection)",
+    "side": "short",
+    "entry": 28195,
+    "stop": 28255,
+    "outcome": "no fill",
+    "exit": null,
+    "result": "Didn't trigger; price never reached the 28,196–28,212 rejection zone (session high 28,150.50).",
+    "lean": "Trend day down",
+    "actual": "Trend day down to 27,717.50 by 1:00 PM CT"
   }
 ]

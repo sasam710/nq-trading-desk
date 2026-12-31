@@ -1,144 +1,220 @@
 {
-  "date": "Wednesday, Dec 30, 2026",
-  "updatedAt": "9:50 AM CT",
-  "status": "post-open",
-  "statusLine": "Post-open update: the morning A+ long is dead and the lean has turned bearish.",
-  "price": 27953,
-  "priceAsOf": "9:50 AM CT",
-  "bias": "Bearish intraday: price is well below VWAP and under the overnight and Tuesday lows, which have flipped to resistance.",
-  "context": "At 7:19 AM CT NQ was 28,179.75, up about 0.6% from Tuesday's close of about 28,021, after bouncing from the 6:15 PM CT low of 27,973.50. Chip stocks were recovering premarket, Alphabet slipped after a Gemini AI code theft, and worries about AI spending and chip export curbs remained. The 10-year yield was about 5.1%, oil was down more than 2%, and holiday volume was thin.",
+  "date": "Thursday, Dec 31, 2026",
+  "updatedAt": "7:30 AM CT",
+  "status": "pre-open",
+  "statusLine": "Pre-open briefing: MNQ is gapping below yesterday's low into the Dec 22–23 lows on the last trading day of 2026.",
+  "price": 27619.5,
+  "priceAsOf": "7:20 AM CT",
+  "prevClose": 27799.75,
+  "biasWord": "bearish",
+  "aPlusResult": "pending",
+  "bias": "Bearish into the open: lower highs on every timeframe from the 4-hour down, price under all the EMAs, and on track to open below yesterday's range.",
+  "context": "Oil jumped about 6% overnight after a New York Times report that the White House is weighing new strikes on Iran. Fed minutes hinted at further rate hikes, the 10-year is near 5.06%, and VIX is up to about 17.7. Nasdaq-100 futures were down about 1.1% early. It's the last trading day of 2026, so liquidity may be thin, and Friday Jan 1 is a holiday.",
   "aPlus": {
-    "name": "A+ long: pullback to support",
-    "side": "long",
-    "trigger": "After 8:50 AM CT, buy a dip into the 1-hour EMAs and 4-hour low that holds.",
-    "entry": 28105,
-    "stop": 28050,
-    "t1": 28160,
-    "t2": 28210,
-    "note": "The full 2R target would be 28,215, just above Tuesday's high."
+    "name": "A+ short: failed retest of yesterday's low",
+    "side": "short",
+    "trigger": "After 8:45 AM CT, price bounces into 27,620–27,650 (yesterday's low and the 15-minute EMAs), then a 5-minute candle rejects and closes back under 27,620.",
+    "entry": 27620,
+    "stop": 27657,
+    "t1": 27583,
+    "t2": 27546,
+    "note": "T1 is the overnight low area. If 37 points feels too tight in a fast tape, use 1 MNQ with a stop up to about 75 points."
   },
-  "aPlusWhy": "The morning bias was mildly bullish, with higher lows since 27,962.75 and price above the 1-hour EMAs. A pullback into that support lets you buy a dip with a tight stop, instead of chasing price near the top of the range.",
-  "aPlusInvalid": "It is invalid if price trades through the 28,050 stop, or if it never pulls back and runs higher. In that case, don't chase it.",
-  "aPlusOutcome": "Dead. Price fell through both the entry and the 28,050 stop during the opening range, before the 8:50 AM CT start. It then bounced to 28,135.75 and fell back through 28,105 again. If that second entry was taken after 8:50, it hit the stop for −$220 on 2 MNQ.",
+  "aPlusWhy": "Price is opening below yesterday's range with lower highs on the 1-hour, 4-hour and daily charts. Yesterday's low at 27,630.50 should now act as resistance. Selling a weak bounce into it lets you join the trend with a tight stop, instead of chasing a breakdown at the lows.",
+  "aPlusInvalid": "It's invalid if a 15-minute candle closes back above 27,660 (yesterday's low reclaimed). It's also off if price drops straight through 27,575 without bouncing first. Don't chase that; use the C breakdown setup instead.",
+  "aPlusOutcome": "",
   "others": [
     {
-      "name": "B long: breakout",
+      "name": "B long: reclaim of yesterday's low",
       "side": "long",
-      "trigger": "15-minute close above 28,212, then a retest that holds",
-      "entry": 28220,
-      "stop": 28160,
-      "t1": 28280,
-      "t2": 28340,
-      "note": "Monday's highs at 28,262 and 28,283 are in the way."
-    },
-    {
-      "name": "C short: rejection",
-      "side": "short",
-      "trigger": "Price fails near 28,196–28,212 and falls back under 28,195",
-      "entry": 28195,
-      "stop": 28255,
-      "t1": 28135,
-      "t2": 28075,
-      "note": "Goes against the morning intraday trend."
+      "trigger": "The 27,578–27,585 support holds, then a 15-minute candle closes above 27,632 and a retest holds",
+      "entry": 27640,
+      "stop": 27603,
+      "t1": 27677,
+      "t2": 27714,
+      "note": "Goes against the trend. VWAP near 27,755 and the 27,748 4 AM high sit just above T2."
     },
     {
       "name": "C short: breakdown",
       "side": "short",
-      "trigger": "15-minute close below 28,087",
-      "entry": 28080,
-      "stop": 28140,
-      "t1": 28021,
-      "t2": 27975,
-      "note": "Triggered at 9:00 AM CT and hit both targets. The full 2R target was 27,960."
+      "trigger": "A 15-minute close below 27,575, then a retest that fails",
+      "entry": 27570,
+      "stop": 27607,
+      "t1": 27533,
+      "t2": 27496,
+      "note": "The 27,500 round number is just above T2. The next big support is 27,371 (Dec 18 low)."
     }
   ],
-  "noTradeZone": "Morning no-trade zone: 28,130–28,195, the middle of the range. No entries from 8:30 to 8:50 AM CT around the Chicago PMI, and no new entries after 12:30 PM CT.",
-  "bestCall": "No trade. Price is stretched well below VWAP, and the FOMC minutes come out at 1:00 PM CT. If a trade was already taken today, the day is done.",
+  "noTradeZone": "Wait zone: 27,585–27,615, right on the overnight low, where breakdown and bounce traders collide. No entries before 8:45 AM CT (the first 15-minute candle), and no new entries after 12:30 PM CT on the thin year-end afternoon.",
+  "bestCall": "Wait for the open. The A+ short only works if price bounces into 27,620–27,650 and fails. If price dumps straight through 27,575, wait for the C retest instead. If neither triggers cleanly, don't trade.",
+  "bestCallShort": "Wait for a failed bounce into 27,620–27,650 after 8:45 AM CT; don't chase the lows.",
+  "nextKeyTime": "8:30 AM CT cash open",
   "keyTimes": [
-    { "time": "8:30 AM CT", "event": "Cash open; the opening range and IB start" },
-    { "time": "8:45 AM CT", "event": "Chicago PMI (forecast about 56.0–56.6, prior 57.4); came in at 53.9" },
-    { "time": "8:50 AM CT", "event": "Earliest A+ entry, after the PMI candle settles" },
-    { "time": "9:30 AM CT", "event": "IB (initial balance) completes" },
-    { "time": "12:30 PM CT", "event": "No new entries after this" },
-    { "time": "1:00 PM CT", "event": "FOMC minutes; be flat before this" },
-    { "time": "2:45 PM CT", "event": "Flat by this time at the latest" },
-    { "time": "Fri, Jan 1", "event": "Market holiday" }
+    {
+      "time": "7:30 AM CT",
+      "event": "Weekly jobless claims (forecast about 190K, prior 181K)"
+    },
+    {
+      "time": "8:30 AM CT",
+      "event": "Cash open; the opening range and IB start"
+    },
+    {
+      "time": "8:45 AM CT",
+      "event": "First 15-minute candle closes; earliest entry"
+    },
+    {
+      "time": "9:30 AM CT",
+      "event": "IB (initial balance) completes"
+    },
+    {
+      "time": "12:30 PM CT",
+      "event": "No new entries after this"
+    },
+    {
+      "time": "2:45 PM CT",
+      "event": "Flat by this time at the latest"
+    },
+    {
+      "time": "Fri, Jan 1",
+      "event": "Market holiday (New Year's Day)"
+    }
   ],
   "levels": [
-    { "price": 28389.5, "label": "Last week's high", "kind": "resistance", "why": "Top of the broader weekly range.", "watch": "A move through it would break the run of lower highs." },
-    { "price": 28283, "label": "Dec 28 high", "kind": "resistance", "why": "Lower high below last week's high.", "watch": "Resistance if price rallies back toward the range top." },
-    { "price": 28212, "label": "Tuesday regular-session high", "kind": "resistance", "why": "Breakout level for the B long.", "watch": "A 15-minute close above it, then a retest that holds." },
-    { "price": 28196, "label": "Overnight high", "kind": "resistance", "why": "Top of the overnight range.", "watch": "Rejection here favored the C rejection short." },
-    { "price": 28150.25, "label": "Session high", "kind": "resistance", "why": "Set on the 8:45 AM CT candle.", "watch": "The high of the day so far." },
-    { "price": 28129.5, "label": "Opening-range high", "kind": "resistance", "why": "Top of the 8:30–8:45 AM CT range.", "watch": "Price bounced to 28,135.75 just above it before failing." },
-    { "price": 28087, "high": 28128, "label": "1-hour EMAs and 4-hour low", "kind": "resistance", "why": "Morning support for the A+ long; a 15-minute close below 28,087 triggered the breakdown short.", "watch": "Now overhead. Watch for rejection if price rallies back." },
-    { "price": 28069, "label": "Session VWAP", "kind": "resistance", "why": "Average price weighted by volume; price is well below it.", "watch": "A move back above VWAP would weaken the bearish lean." },
-    { "price": 28023, "label": "Opening-range low", "kind": "resistance", "why": "Bottom of the 8:30–8:45 AM CT range.", "watch": "Overhead now that price is lower." },
-    { "price": 28021, "label": "Tuesday close", "kind": "resistance", "why": "Yesterday's regular-session close; T1 of the breakdown short.", "watch": "Resistance on a bounce." },
-    { "price": 28000, "label": "Round number", "kind": "resistance", "why": "Round numbers often attract orders.", "watch": "Watch the reaction on any bounce." },
-    { "price": 27963, "high": 27975, "label": "Overnight low and Tuesday low (flipped)", "kind": "resistance", "why": "Former support at 27,973.50 and 27,962.75, now resistance.", "watch": "A failed retest here was the B short entry at 27,970." },
-    { "price": 27890.75, "label": "Session low", "kind": "support", "why": "Set on the 9:35 AM CT candle; next support.", "watch": "A break opens the way to the daily 9 EMA." },
-    { "price": 27881, "label": "Daily 9 EMA", "kind": "support", "why": "Short-term daily trend support, just under the session low.", "watch": "Support if the session low breaks." }
+    {
+      "price": 28150.5,
+      "label": "Prior day high (regular session)",
+      "kind": "resistance",
+      "why": "Top of Wednesday's regular session.",
+      "watch": "When the market opens outside yesterday's range, the far side held 89% of the time (105/118), so this level is very unlikely to be reached today."
+    },
+    {
+      "price": 27884,
+      "label": "Overnight high",
+      "kind": "resistance",
+      "why": "The 8 PM CT high, where the overnight selling started.",
+      "watch": "Only matters if there's a big squeeze. A move back above it would cancel the bearish read."
+    },
+    {
+      "price": 27799.75,
+      "label": "Prior day close (3:00 PM CT)",
+      "kind": "resistance",
+      "why": "Wednesday's regular-session close. Gaps often get pulled toward it.",
+      "watch": "A gap fill up here would be a sign of strength. Expect sellers on a first test."
+    },
+    {
+      "price": 27748.25,
+      "high": 27755,
+      "label": "4 AM high / overnight VWAP",
+      "kind": "resistance",
+      "why": "The last overnight lower high, with the session VWAP at about 27,755 (approximate).",
+      "watch": "A ceiling for the B long. If price gets back above it, the bearish morning is over."
+    },
+    {
+      "price": 27630.5,
+      "label": "Prior day low (regular session)",
+      "kind": "resistance",
+      "why": "Wednesday's low. Now that price is below it, old support should act as resistance.",
+      "watch": "The A+ zone: look for a bounce into 27,620–27,650 that fails and closes back under 27,620."
+    },
+    {
+      "price": 27577.75,
+      "high": 27585.25,
+      "label": "Overnight low / Dec 22–23 lows",
+      "kind": "support",
+      "why": "Today's 7:00 AM low of 27,584.25 sits right on the Dec 22–23 double-bottom area.",
+      "watch": "A hold and a reclaim of 27,632 sets up the B long. A 15-minute close below 27,575 sets up the C breakdown."
+    },
+    {
+      "price": 27500,
+      "label": "Round number",
+      "kind": "support",
+      "why": "A big round number. Orders tend to cluster at these.",
+      "watch": "The first place a breakdown could pause; the C short's T2 sits just below it."
+    },
+    {
+      "price": 27370.75,
+      "label": "Dec 18 low",
+      "kind": "support",
+      "why": "The next swing low on the daily chart.",
+      "watch": "The target if the breakdown turns into a full trend day."
+    }
   ],
   "trends": [
-    { "frame": "Monthly", "bias": "Neutral to recovering", "note": "December is recovering after big declines in October and November, but it is still inside November's range." },
-    { "frame": "Weekly", "bias": "Below last week's high", "note": "This week is still below last week's high of 28,389.50." },
-    { "frame": "Daily", "bias": "Mixed", "note": "Above the 9, 20 and 50 EMAs (about 27,881, 27,562 and 27,831), but the highs are getting lower: 28,389.50, then 28,283, then 28,262. Range about 27,860–28,390." },
-    { "frame": "4-hour / 1-hour", "bias": "Higher lows", "note": "Higher lows since 27,962.75, and price was above the 1-hour EMAs at about 28,100–28,128 before the open." },
-    { "frame": "Morning bias", "bias": "Mildly bullish", "note": "Mildly bullish into the top of the range; buy dips while 28,050 holds." },
-    { "frame": "After the open", "bias": "Bearish", "note": "Price broke below the overnight and Tuesday lows, so the intraday bias turned bearish." }
+    {
+      "frame": "Monthly",
+      "bias": "Bearish to neutral",
+      "note": "Lower highs since October's 31,616.50 high. October and November were red; December is up from 27,082 but has given back most of its gain from the 28,390 high."
+    },
+    {
+      "frame": "Weekly",
+      "bias": "Pullback",
+      "note": "Last week rallied to 28,390.25. This week has made a lower high (28,289) and is now testing last week's low area (27,577.75)."
+    },
+    {
+      "frame": "Daily",
+      "bias": "Bearish",
+      "note": "Three red days with lower highs: 28,289, then 28,263, then 28,198, and now 27,884. Today is testing the Dec 22–23 lows."
+    },
+    {
+      "frame": "4-hour / 1-hour",
+      "bias": "Bearish",
+      "note": "Lower highs and lower lows since the 27,884 high. Price is under the 1-hour EMAs (9 about 27,684, 20 about 27,764, 50 about 27,894)."
+    },
+    {
+      "frame": "Morning bias",
+      "bias": "Bearish",
+      "note": "Sell failed bounces into 27,620–27,650. Only buy if price reclaims yesterday's low."
+    }
   ],
   "checklist": {
     "clues": [
-      { "clue": "1. 8:30 open vs prior day's range", "reading": "Opened inside Tuesday's range. Inside opens broke only one IB side 74% of the time (101/137).", "status": "met", "lean": "One side likely breaks" },
-      { "clue": "2. First 15-minute candle (8:30–8:45)", "reading": "Red, about 106 points, roughly 0.38%. At 0.2% or more, the day closed in the candle's direction 78% of the time (107/137), and both IB sides broke only 5.8%.", "status": "met", "lean": "Trend down" },
-      { "clue": "3. Side of VWAP at 9:00", "reading": "Below VWAP (approximate). Most days revisit VWAP (94–97%), so this clue is weak on its own.", "status": "met", "lean": "Down, weak" },
-      { "clue": "4. IB break", "reading": "The IB low broke at 9:35 AM CT and the IB high was never retested. Once one side breaks, the other held 85.7% of the time (204/238).", "status": "met", "lean": "Trend down" },
-      { "clue": "5. IB size", "reading": "Wide, more than 0.6% (approximate). IBs of 0.6% or more broke both sides only 9.8% of the time (20/205), vs 28% (14/50) for smaller ones.", "status": "met", "lean": "One-sided day" }
+      {
+        "clue": "1. 8:30 open vs prior day's range",
+        "reading": "At 7:20 AM CT, price is 27,619.50, about 11 points below yesterday's low (27,630.50). If it stays below, it opens outside the range. When the open was outside, the far side (28,150.50) held 89% of the time (105/118). It's close, so check again at 8:30.",
+        "status": "met",
+        "lean": "Trend-friendly; don't fade"
+      },
+      {
+        "clue": "2. First 15-minute candle (8:30–8:45)",
+        "reading": "Pending. At about 27,600, 0.2% is about 55 points. A candle of 55 points or more set the day's direction 78% of the time; a smaller one was a coin flip.",
+        "status": "pending",
+        "lean": ""
+      },
+      {
+        "clue": "3. Side of VWAP at 9:00",
+        "reading": "Pending.",
+        "status": "pending",
+        "lean": ""
+      },
+      {
+        "clue": "4. IB break",
+        "reading": "Pending. Once one side of the IB breaks, the other side held about 86% of the time.",
+        "status": "pending",
+        "lean": ""
+      },
+      {
+        "clue": "5. IB size",
+        "reading": "Pending. An IB under about 166 points (0.6%) broke both sides about 28% of the time, vs about 10% for wider ones.",
+        "status": "pending",
+        "lean": ""
+      }
     ],
-    "lean": "Trend day down",
-    "actual": "A trend day down, reaching 27,717.50 by 1:00 PM CT."
+    "lean": "Leaning trend (down), pending the open. Opening below the range favors one direction, so avoid fading the move.",
+    "actual": ""
   },
-  "postOpen": {
-    "asOf": "9:50 AM CT",
-    "aPlusStatus": "dead",
-    "aPlusNote": "Price went through the 28,105 entry and the 28,050 stop in the first candle, bounced to 28,135.75, and failed again. A second entry after 8:50 would have been stopped for −$220 on 2 MNQ.",
-    "openingRange": { "low": 28023, "high": 28129.5 },
-    "ibHigh": null,
-    "ibLow": null,
-    "ibNote": "The IB low broke at 9:35 AM CT and the IB high was never retested. The IB was wide, more than 0.6% (approximate).",
-    "sessionHigh": 28150.25,
-    "sessionLow": 27890.75,
-    "vwap": 28069,
-    "moved": [
-      "Chicago PMI came in at 53.9, weaker than the forecast of about 56 (prior 57.4).",
-      "The 9:00 AM CT 15-minute candle closed at 28,071.75, below 28,087, triggering the breakdown short, which hit both targets.",
-      "A sharp selloff hit at 9:25 AM CT; no headline was found for it.",
-      "The session low of 27,890.75 was set at 9:35 AM CT.",
-      "The lean turned bearish. The 27,963–27,975 area flipped to resistance, and the next support is 27,890.75, then the daily 9 EMA at about 27,881."
-    ],
-    "betterSetup": {
-      "name": "B short: failed retest",
-      "side": "short",
-      "trigger": "Price retests 27,963–27,975 and fails",
-      "entry": 27970,
-      "stop": 28025,
-      "t1": 27915,
-      "t2": 27860,
-      "note": "Didn't trigger: the closest retest was 27,961.75 at 9:55 AM CT."
-    },
-    "betterSetupNote": "A possible B short, but no new A+ setup.",
-    "bestCall": "Hold off on new trades."
-  },
+  "postOpen": null,
   "watch": [
-    "If price retests 27,963–27,975 and fails, the B short at 27,970 is the setup: stop 28,025, T1 27,915, T2 27,860. Don't chase it lower.",
-    "If price climbs back above VWAP (about 28,069), the bearish lean weakens, so stand aside.",
-    "Watch 27,890.75, the session low. A break there opens the way to the daily 9 EMA at about 27,881.",
-    "Be flat before the FOMC minutes at 1:00 PM CT, and take no new entries after 12:30 PM CT."
+    "7:30 AM CT jobless claims: a big miss either way can move price before the open. Note where MNQ sits at 8:30 relative to 27,630.50.",
+    "Does it open below 27,630.50? If yes, the trend lean holds. If it reclaims and holds above 27,660, the A+ short is off.",
+    "How big is the first 15-minute candle? 55 points or more, red = trend down is likely. Under 55 points = expect chop, so be pickier.",
+    "Does price bounce into 27,620–27,650 and get rejected with a 5-minute close back under 27,620? That's the A+ trigger.",
+    "Does 27,578–27,585 hold? A clean 15-minute close below 27,575 means the C breakdown. Wait for the retest; don't sell the hole.",
+    "At 9:30, is the IB under about 166 points (chop risk), and which side breaks first?",
+    "One trade only. Stop for the day after the target or a full loss. Flat by 2:45 PM CT."
   ],
   "chart": {
-    "src": "/charts/nq-2026-12-30.png",
-    "alt": "TradingView 5-minute NQ1! chart for Dec 30, 2026, full session, with the 12/30 levels drawn: Dec 28 high, prior-day high, overnight high, opening-range high and low, and the B short entry, stop, targets and session low.",
-    "caption": "NQ1! 5-minute chart, Dec 30, 2026, with the 12/30 lines. Chart times are CT."
+    "src": "/charts/nq-2026-12-31.png",
+    "alt": "TradingView MNQ1! chart for Dec 31, 2026, pre-open, with the 12/31 lines: A+ short entry 27,620, stop 27,657, T1 27,583, T2 27,546, overnight high and low, prior day high, low and close, the 4 AM high, and the Dec 18 low.",
+    "caption": "MNQ1! chart, Dec 31, 2026 pre-open, with the 12/31 lines. Chart times are CT."
   }
 }
